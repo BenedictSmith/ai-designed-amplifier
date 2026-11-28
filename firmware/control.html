@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amplifier control</title>
+<!--
+  Offline WebSerial control panel for the Rev C bench amplifier (Teensy 4.0, USB serial, 115200 baud).
+  Open this file in desktop Chrome or Edge; no installs or network access needed.
+  Protocol: firmware/PROTOCOL.md. With no amplifier connected it runs a demo that emulates the firmware.
+-->
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #121315;
+  --panel: #1b1d20;
+  --panel-2: #23262a;
+  --line: #2f3338;
+  --text: #e9e7e2;
+  --muted: #9a9890;
+  --faint: #6c6b66;
+  --accent: #e8a23a;
+  --accent-ink: #1a1203;
+  --ok: #6cc28a;
+  --warn: #e8c33a;
+  --bad: #ef6b5b;
+  --info: #6fa8dc;
+  --radius: 12px;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #f3f1ec;
+    --panel: #ffffff;
+    --panel-2: #f7f5f0;
+    --line: #dedad2;
+    --text: #1f1e1b;
+    --muted: #66645e;
+    --faint: #9a978f;
+    --accent: #b86e00;
+    --accent-ink: #ffffff;
+    --ok: #23824a;
+    --warn: #8a6d00;
+    --bad: #c0392b;
+    --info: #2d6aa3;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body {
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  min-height: 100vh;
+  padding-bottom: 84px;
+}
+button, input, select { font: inherit; color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+header { padding: 18px 0 12px; }
+.head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; flex-direction: column; margin-right: auto; }
+.brand h1 { font-size: 19px; font-weight: 650; margin: 0; letter-spacing: 0.01em; }
+.brand small { color: var(--muted); font-size: 13px; }
+.conn { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  background: var(--panel-2); border: 1px solid var(--line);
+}
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+.pill.demo .dot { background: var(--info); }
+.pill.live .dot { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
+.pill.legacy .dot { background: var(--warn); }
+.pill.busy .dot { background: var(--warn); animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: 0.3; } }
+
+.btn {
+  border: 1px solid var(--line); background: var(--panel-2); border-radius: 9px;
+  padding: 8px 14px; cursor: pointer; font-weight: 600; font-size: 14px;
+}
+.btn:hover:not(:disabled) { border-color: var(--muted); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.small { padding: 5px 10px; font-size: 13px; }
+.btn.link { background: none; border: none; color: var(--muted); padding: 4px 6px; text-decoration: underline; font-weight: 500; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.banner {
+  margin: 4px 0 12px; padding: 10px 14px; border-radius: 10px; font-size: 14px;
+  background: color-mix(in srgb, var(--info) 14%, var(--panel)); border: 1px solid color-mix(in srgb, var(--info) 40%, var(--line));
+}
+.banner.warn { background: color-mix(in srgb, var(--warn) 14%, var(--panel)); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+.banner b { font-weight: 650; }
+
+/* Status bar */
+.status {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) auto; gap: 1px;
+  background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+}
+.stat { background: var(--panel); padding: 10px 14px; min-width: 0; }
+.stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+.stat .v { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stat .v::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; background: var(--faint); vertical-align: 1px; }
+.stat[data-s="ok"] .v::before { background: var(--ok); }
+.stat[data-s="warn"] .v::before { background: var(--warn); }
+.stat[data-s="bad"] .v::before { background: var(--bad); }
+.stat[data-s="bad"] .v { color: var(--bad); }
+.stat.counters { font-size: 12px; color: var(--muted); font-family: var(--mono); line-height: 1.35; display: flex; flex-direction: column; justify-content: center; }
+.stale .stat .v { color: var(--faint); }
+.stale .stat .v::before { background: var(--faint) !important; }
+
+/* Cards */
+main { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; margin-top: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; min-width: 0; }
+.card h2 { margin: 0 0 14px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 650; }
+.card.wide { grid-column: 1 / -1; }
+.row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sub { color: var(--muted); font-size: 13px; }
+.field + .field { margin-top: 18px; }
+.field > label, .field > .label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+
+/* Master */
+.master { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; }
+.vol-read { font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; }
+.vol-read small { font-size: 18px; color: var(--muted); font-weight: 600; margin-left: 4px; }
+.mute {
+  width: 112px; height: 72px; border-radius: 14px; border: 2px solid var(--line); background: var(--panel-2);
+  font-weight: 750; font-size: 15px; letter-spacing: 0.06em; cursor: pointer; text-transform: uppercase;
+}
+.mute[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: #fff; }
+.mute:disabled { opacity: 0.45; cursor: not-allowed; }
+.now { margin-top: 10px; font-size: 14px; color: var(--muted); min-height: 1.45em; }
+.now b { color: var(--text); font-weight: 600; }
+
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer; }
+input[type=range]:disabled { cursor: not-allowed; opacity: 0.45; }
+input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--fill, 50%), var(--line) var(--fill, 50%)); }
+input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--line); }
+input[type=range]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--accent); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--text); margin-top: -7px; border: 3px solid var(--panel); box-shadow: 0 0 0 1px var(--line); }
+input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--text); border: 3px solid var(--panel); }
+.vol input[type=range] { height: 36px; }
+.scale { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; margin-top: -2px; }
+
+/* Segmented controls */
+.seg { display: inline-flex; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 3px; flex-wrap: wrap; }
+.seg button { border: 0; background: transparent; padding: 7px 14px; border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--muted); }
+.seg button:hover:not(:disabled) { color: var(--text); }
+.seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+.seg button:disabled { opacity: 0.4; cursor: not-allowed; }
+.seg.full { display: flex; }
+.seg.full button { flex: 1; }
+
+select { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.pair { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+.pair label { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.pair[hidden] { display: none; }
+
+/* Speaker strips */
+.strips { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.strip { background: var(--panel-2); border: 1px solid var(--line); border-radius: 11px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.strip.identifying { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.strip .top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.strip .ch { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.05em; }
+.role { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--line); color: var(--muted); white-space: nowrap; }
+.role.l, .role.r { background: color-mix(in srgb, var(--info) 30%, var(--panel)); color: var(--text); }
+.role.sub { background: color-mix(in srgb, var(--accent) 30%, var(--panel)); color: var(--text); }
+.strip input[type=text] {
+  width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; font-weight: 600;
+}
+.strip input[type=text]:focus { border-color: var(--accent); outline: none; }
+.trim-read { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.trim-read small { font-size: 12px; color: var(--muted); margin-left: 2px; }
+
+/* Bottom bar */
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0; background: color-mix(in srgb, var(--panel) 92%, transparent);
+  backdrop-filter: blur(8px); border-top: 1px solid var(--line); z-index: 5;
+}
+.bar .wrap { display: flex; align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+.bar .saved { color: var(--muted); font-size: 14px; margin-right: auto; flex: 1 1 0; min-width: 0; }
+.bar .saved.dirty { color: var(--warn); font-weight: 600; }
+
+/* Log, demo controls */
+details.card { padding: 0; }
+details.card > summary { padding: 14px 18px; cursor: pointer; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 650; }
+details.card > .body { padding: 0 18px 18px; }
+.log { font-family: var(--mono); font-size: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; height: 220px; overflow: auto; padding: 8px 10px; white-space: pre-wrap; word-break: break-all; }
+.log .tx { color: var(--accent); }
+.log .err { color: var(--bad); }
+.log .tm { color: var(--faint); }
+.cmd { display: flex; gap: 8px; margin-top: 8px; }
+.cmd input { flex: 1; font-family: var(--mono); font-size: 13px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+.demo-ctl { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+.demo-ctl label { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%) translateY(20px); opacity: 0;
+  background: var(--text); color: var(--bg); padding: 9px 16px; border-radius: 9px; font-weight: 600; font-size: 14px;
+  transition: opacity 0.2s, transform 0.2s; pointer-events: none; z-index: 10; max-width: 90vw;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.bad { background: var(--bad); color: #fff; }
+.locked { opacity: 0.55; }
+
+@media (max-width: 980px) {
+  .strips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .status { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  main { grid-template-columns: 1fr; }
+  .strips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .status { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #stCpu { grid-column: 1 / -1; }
+  .stat.counters { grid-column: 1 / -1; flex-direction: row; gap: 14px; flex-wrap: wrap; }
+  .stat.counters br { display: none; }
+  .vol-read { font-size: 36px; }
+  .bar .saved { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="head">
+    <div class="brand">
+      <h1>Amplifier control</h1>
+      <small>Rev C · Teensy 4.0 · 5 speakers + sub</small>
+    </div>
+    <div class="conn">
+      <span class="pill demo" id="pill"><span class="dot"></span><span id="pillText">Demo mode</span></span>
+      <button class="btn primary" id="connectBtn" type="button">Connect amplifier</button>
+      <button class="btn" id="disconnectBtn" type="button" hidden>Disconnect</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="banner" id="banner" role="status"></div>
+
+  <section class="status" id="status" aria-label="Live status from the amplifier">
+    <div class="stat" id="stCodec"><div class="k">Codec</div><div class="v">–</div></div>
+    <div class="stat" id="stOptical"><div class="k">Optical</div><div class="v">–</div></div>
+    <div class="stat" id="stEfuse"><div class="k">eFuse</div><div class="v">–</div></div>
+    <div class="stat" id="stDisplay"><div class="k">Display I²C</div><div class="v">–</div></div>
+    <div class="stat" id="stCpu"><div class="k">CPU max</div><div class="v">–</div></div>
+    <div class="stat counters" id="stCounters" title="Raw counters from the serial telemetry line">–</div>
+  </section>
+
+  <main>
+    <section class="card" aria-labelledby="hMaster">
+      <h2 id="hMaster">Master</h2>
+      <div class="master">
+        <div class="vol">
+          <div class="vol-read"><span id="volRead">0</span><small>dB</small></div>
+          <input type="range" id="vol" min="-60" max="0" step="1" value="0" aria-label="Master volume in dB">
+          <div class="scale"><span>−60</span><span>−40</span><span>−20</span><span>0 dB</span></div>
+        </div>
+        <button class="mute" id="mute" type="button" aria-pressed="true">Muted</button>
+      </div>
+      <div class="now" id="now"></div>
+      <div class="field" style="margin-top:16px">
+        <div class="label" id="lInput">Input</div>
+        <div class="seg full" role="radiogroup" aria-labelledby="lInput" id="input">
+          <button type="button" role="radio" data-v="auto">Auto</button>
+          <button type="button" role="radio" data-v="opt">Optical</button>
+          <button type="button" role="radio" data-v="rca">RCA</button>
+        </div>
+        <p class="sub" style="margin:8px 0 0">Auto plays optical when a valid PCM stream is present, otherwise RCA. 0 dB is the bench ceiling (−20 dBFS).</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="hSound">
+      <h2 id="hSound">Sound</h2>
+      <div class="field">
+        <div class="label" id="lXo">Subwoofer crossover (LR4)</div>
+        <div class="seg" role="radiogroup" aria-labelledby="lXo" id="xo">
+          <button type="button" role="radio" data-v="100">100 Hz</button>
+          <button type="button" role="radio" data-v="120">120 Hz</button>
+          <button type="button" role="radio" data-v="140">140 Hz</button>
+        </div>
+        <span class="sub" id="xoOther" style="margin-left:10px"></span>
+      </div>
+      <div class="field">
+        <div class="label" id="lRoute">Routing preset</div>
+        <div class="seg full" role="radiogroup" aria-labelledby="lRoute" id="route">
+          <button type="button" role="radio" data-v="mono">Distributed mono</button>
+          <button type="button" role="radio" data-v="stereo">Lounge stereo + mono</button>
+        </div>
+        <div class="pair" id="pairBox" hidden>
+          <label>Left <select id="pairL"></select></label>
+          <label>Right <select id="pairR"></select></label>
+        </div>
+        <p class="sub" style="margin:10px 0 0" id="routeHelp"></p>
+      </div>
+    </section>
+
+    <section class="card wide" aria-labelledby="hSpk">
+      <div class="row" style="justify-content:space-between;margin-bottom:14px">
+        <h2 id="hSpk" style="margin:0">Speakers</h2>
+        <span class="sub">Trims turn individual outputs down (0 to −30 dB). Identify plays a 100 Hz tone on one output only.</span>
+      </div>
+      <div class="strips" id="strips"></div>
+    </section>
+
+    <section class="card wide" aria-labelledby="hCal">
+      <h2 id="hCal">Speaker calibration <span id="calStatus">UNCAL</span></h2>
+      <p class="sub">For measured 0 dBFS, 1 kHz load tests. Each speaker has an independent saved gain; Defaults leaves these gains intact. Target 8.94–9.05 Vrms at the load.</p>
+      <form id="calForm" class="pair">
+        <label>Speaker <select id="calChannel"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+        <label>Gain (permille) <input id="calGain" type="number" min="550" max="1000" step="1" value="762"></label>
+        <button class="btn small" type="submit">Set gain</button>
+      </form>
+    </section>
+
+    <details class="card wide" id="demoBox" open>
+      <summary>Demo controls</summary>
+      <div class="body">
+        <p class="sub" style="margin-top:0">These simulate the amplifier's inputs so you can see how the status bar reacts. They do nothing on real hardware.</p>
+        <div class="demo-ctl">
+          <label>Optical source
+            <select id="dOptical">
+              <option value="0">Not connected</option>
+              <option value="44100">44.1 kHz PCM</option>
+              <option value="48000" selected>48 kHz PCM</option>
+              <option value="burst">Dolby/DTS bitstream (rejected)</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="dEfuse"> eFuse fault</label>
+          <label><input type="checkbox" id="dDisplay"> Display unplugged</label>
+          <label><input type="checkbox" id="dCodec"> Codec readback failed</label>
+          <button class="btn small" type="button" id="dReset">Forget demo memory</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="card wide" id="logBox">
+      <summary>Serial log</summary>
+      <div class="body">
+        <div class="log" id="log" aria-live="off"></div>
+        <form class="cmd" id="cmdForm">
+          <input id="cmdInput" placeholder="Send a line, e.g. $GET or a single bench key such as m" autocomplete="off" spellcheck="false">
+          <button class="btn" type="submit">Send</button>
+          <label class="sub" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="showTelemetry"> telemetry</label>
+        </form>
+      </div>
+    </details>
+  </main>
+</div>
+
+<div class="bar">
+  <div class="wrap">
+    <span class="saved" id="savedText">–</span>
+    <button class="btn" type="button" id="defaultsBtn" title="Restore default levels, labels and presets (not saved until you press Save)">Defaults</button>
+    <button class="btn primary" type="button" id="saveBtn">Save to Amp</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="alert"></div>
+
+<!-- Firmware emulator for demo mode. It mirrors firmware/bench/src/Control.cpp line for line;
+     firmware/bench/host-test/demo_test.js checks that both give identical replies. -->
+<script id="amp-emulator">
+"use strict";
+const OUTPUTS = 6, LABEL_SIZE = 16;
+const DEFAULT_LABELS = ["SPK 1", "SPK 2", "SPK 3", "SPK 4", "SPK 5", "Sub"];
+
+function defaultSettings() {
+  return { volumeDb: 0, trimDb: [0, 0, 0, 0, 0, 0], routing: "mono", pairLeft: 4, pairRight: 5,
+           input: "auto", crossover: 120, ceilingPermille: [762, 762, 762, 762, 762], labels: DEFAULT_LABELS.slice() };
+}
+function cloneSettings(s) { return JSON.parse(JSON.stringify(s)); }
+function sameSettings(a, b) { return !!a && !!b && JSON.stringify(a) === JSON.stringify(b); }
+function settingsValid(s) {
+  try {
+    const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+    return int(s.volumeDb, -60, 0) && s.trimDb.length === OUTPUTS && s.trimDb.every(t => int(t, -30, 0)) &&
+      ["mono", "stereo"].includes(s.routing) && int(s.pairLeft, 1, 5) && int(s.pairRight, 1, 5) && s.pairLeft !== s.pairRight &&
+      ["auto", "rca", "opt"].includes(s.input) && int(s.crossover, 60, 200) && s.crossover % 10 === 0 && Array.isArray(s.ceilingPermille) && s.ceilingPermille.length === 5 && s.ceilingPermille.every(v => int(v, 550, 1000)) &&
+      s.labels.length === OUTPUTS && s.labels.every(l => typeof l === "string" && byteLength(l) < LABEL_SIZE && printable(l));
+  } catch (e) { return false; }
+}
+function byteLength(text) { return new TextEncoder().encode(text).length; }
+function printable(text) { for (const ch of text) { const c = ch.codePointAt(0); if (c < 0x20 || c > 0x7e) return false; } return true; }
+function parseIntStrict(text) { return /^[+-]?\d+$/.test(text) ? parseInt(text, 10) : null; }
+
+class AmpEmulator {
+  // emit(line) receives each reply line. stored: settings object from "EEPROM", or null.
+  constructor(emit, stored) {
+    this.emit = emit;
+    this.changes = 0; this.emittedChanges = 0; this.hostActive = false;
+    this.inLine = false; this.line = ""; this.overflow = false;
+    this.saveRequested = false;
+    this.load(stored);
+  }
+  load(stored) {
+    if (stored && settingsValid(stored)) { this.settings = cloneSettings(stored); this.stored = cloneSettings(stored); delete this.settings.calibrated; delete this.stored.calibrated; }
+    else { this.settings = defaultSettings(); this.stored = null; }
+    this.calibrated = !!stored?.calibrated; this.calibrationEdited = false;
+    if (!this.calibrated) this.settings.ceilingPermille.fill(550);
+    this.source = "mute"; this.slot = 0; // always boot muted
+    this.changes++;
+  }
+  saved() { return sameSettings(this.settings, this.stored); }
+  touch() { this.changes++; }
+  reply(line) { this.emit(line); }
+  emitState() {
+    const s = this.settings;
+    this.reply(`$STATE src=${this.source} in=${s.input} mute=${this.source === "mute" ? 1 : 0} ` +
+      `id=${this.source === "id" ? this.slot + 1 : 0} vol=${s.volumeDb} xo=${s.crossover} route=${s.routing} ` +
+      `pair=${s.pairLeft},${s.pairRight} trim=${s.trimDb.join(",")} cal=${s.ceilingPermille.join(",")} calibrated=${this.calibrated ? 1 : 0} fault=0 saved=${this.saved() ? 1 : 0}`);
+    this.emittedChanges = this.changes;
+  }
+  emitLabels() { this.settings.labels.forEach((l, i) => this.reply(`$LABEL ${i + 1} ${l}`)); }
+  poll() { if (this.hostActive && this.changes !== this.emittedChanges) this.emitState(); }
+  markSaved(ok) {
+    this.saveRequested = false;
+    if (ok) { this.calibrated ||= this.calibrationEdited; this.calibrationEdited = false; this.stored = cloneSettings(this.settings); this.reply("$OK SAVE"); } else this.reply("$ERR SAVE write-failed");
+    this.touch();
+  }
+  // Bytes from the host. Polls after every newline, as the firmware's loop() would.
+  receive(text) {
+    for (const c of text) {
+      this.receiveChar(c);
+      if (this.saveRequested) this.markSaved(true);
+      if (c === "\n") this.poll();
+    }
+    this.poll();
+  }
+  receiveChar(c) {
+    if (c === "$") { this.inLine = true; this.overflow = false; this.line = ""; return; }
+    if (!this.inLine) { this.legacy(c); return; }
+    if (c === "\r" || c === "\n") {
+      this.inLine = false;
+      if (this.overflow) this.reply("$ERR LINE too-long"); else this.handleLine(this.line);
+      return;
+    }
+    if (byteLength(this.line + c) < 72) this.line += c; else this.overflow = true;
+  }
+  selectInput(s) { this.settings.input = s; this.source = s; this.touch(); }
+  legacy(c) {
+    if (c >= "1" && c <= "6") { this.slot = c.charCodeAt(0) - 49; this.source = "id"; this.touch(); }
+    if (c === "a") this.selectInput("rca");
+    if (c === "o") this.selectInput("opt");
+    if (c === "m") { this.source = "mute"; this.touch(); }
+    if (c === "l" || c === "c" || c === "h") { this.settings.crossover = c === "l" ? 60 : (c === "h" ? 200 : 120); this.touch(); }
+  }
+  handleLine(raw) {
+    let rest = raw.replace(/^ +/, "");
+    const sp = rest.indexOf(" ");
+    const cmd = (sp < 0 ? rest : rest.slice(0, sp)).toUpperCase();
+    rest = sp < 0 ? "" : rest.slice(sp + 1).replace(/^ +/, "");
+    const sp2 = rest.indexOf(" ");
+    const arg1 = sp2 < 0 ? rest : rest.slice(0, sp2);
+    const arg2 = (sp2 < 0 ? "" : rest.slice(sp2 + 1).replace(/^ +/, "")).replace(/ +$/, "");
+    const a = parseIntStrict(arg1), b = parseIntStrict(arg2);
+    const s = this.settings;
+    const playable = x => x === "rca" || x === "opt" || x === "auto";
+    switch (cmd) {
+      case "": return this.reply("$ERR LINE empty");
+      case "HELLO":
+        this.hostActive = true;
+        this.reply(`$HELLO proto=1 fw=rev-d-bench outputs=${OUTPUTS}`);
+        this.emitState(); this.emitLabels(); return;
+      case "GET": this.emitState(); this.emitLabels(); return;
+      case "VOL":
+        if (a === null || a < -60 || a > 0) return this.reply("$ERR VOL range");
+        s.volumeDb = a; this.touch(); return this.reply(`$OK VOL ${a}`);
+      case "MUTE":
+        if (a !== 0 && a !== 1) return this.reply("$ERR MUTE range");
+        if (a) this.source = "mute"; else if (!playable(this.source)) this.source = s.input;
+        this.touch(); return this.reply(`$OK MUTE ${a}`);
+      case "TRIM":
+        if (a === null || a < 1 || a > OUTPUTS) return this.reply("$ERR TRIM channel");
+        if (b === null || b < -30 || b > 0) return this.reply("$ERR TRIM range");
+        s.trimDb[a - 1] = b; this.touch(); return this.reply(`$OK TRIM ${a} ${b}`);
+      case "LABEL":
+        if (a === null || a < 1 || a > OUTPUTS) return this.reply("$ERR LABEL channel");
+        if (byteLength(arg2) >= LABEL_SIZE) return this.reply("$ERR LABEL too-long");
+        if (!printable(arg2)) return this.reply("$ERR LABEL characters");
+        s.labels[a - 1] = arg2 || DEFAULT_LABELS[a - 1]; this.touch();
+        return this.reply(`$LABEL ${a} ${s.labels[a - 1]}`);
+      case "CAL":
+        if (arg2) {
+          if (a === null || a < 1 || a > 5) return this.reply("$ERR CAL channel");
+          if (b === null || b < 550 || b > 1000) return this.reply("$ERR CAL range");
+          s.ceilingPermille[a - 1] = b; this.calibrationEdited = true; this.touch(); return this.reply(`$OK CAL ${a} ${b}`);
+        }
+        if (a === null || a < 550 || a > 1000) return this.reply("$ERR CAL range");
+        s.ceilingPermille.fill(a); this.calibrationEdited = true; this.touch(); return this.reply(`$OK CAL ${a}`);
+      case "XO":
+        if (a === null || a < 60 || a > 200 || a % 10 !== 0) return this.reply("$ERR XO range");
+        s.crossover = a; this.touch(); return this.reply(`$OK XO ${a}`);
+      case "ROUTE": {
+        const v = arg1.toLowerCase();
+        if (v !== "mono" && v !== "stereo") return this.reply("$ERR ROUTE value");
+        s.routing = v; this.touch(); return this.reply(`$OK ROUTE ${v}`);
+      }
+      case "PAIR":
+        if (a === null || b === null || a < 1 || a > 5 || b < 1 || b > 5 || a === b) return this.reply("$ERR PAIR range");
+        s.pairLeft = a; s.pairRight = b; this.touch(); return this.reply(`$OK PAIR ${a} ${b}`);
+      case "IN": {
+        const v = arg1.toLowerCase();
+        if (!playable(v)) return this.reply("$ERR IN value");
+        s.input = v; if (this.source !== "mute") this.source = v;
+        this.touch(); return this.reply(`$OK IN ${v}`);
+      }
+      case "ID":
+        if (a === null || a < 1 || a > OUTPUTS) return this.reply("$ERR ID channel");
+        this.slot = a - 1; this.source = "id"; this.touch(); return this.reply(`$OK ID ${a}`);
+      case "SAVE": this.saveRequested = true; return;
+      case "DEFAULTS":
+        const calibration = this.settings.ceilingPermille.slice();
+        this.settings = defaultSettings();
+        this.settings.ceilingPermille = calibration;
+        if (playable(this.source)) this.source = this.settings.input;
+        this.touch(); this.reply("$OK DEFAULTS"); this.emitLabels(); return;
+    }
+    this.reply(`$ERR ${cmd} unknown`);
+  }
+}
+if (typeof module !== "undefined") module.exports = { AmpEmulator, defaultSettings };
+</script>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const TEENSY_VID = 0x16c0;
+const DEMO_STORE = "amp-control.demo-eeprom.v1";
+const LABEL_STORE = "amp-control.labels.v1";
+
+/* ---------- application state ---------- */
+const app = {
+  mode: "demo",          // demo | connecting | live | legacy
+  transport: null,
+  amp: null,             // last $STATE, parsed
+  labels: DEFAULT_LABELS.slice(),
+  telemetry: null, telemetryAt: 0,
+  legacyState: { src: "mute", in: "rca", xo: 120, id: 0 },
+};
+
+/* ---------- transports ---------- */
+class DemoTransport {
+  constructor(onLine) {
+    this.onLine = onLine;
+    this.sim = { optical: "48000", efuse: false, display: false, codec: false };
+    let stored = null;
+    try { stored = JSON.parse(localStorage.getItem(DEMO_STORE)); } catch (e) {}
+    if (!stored) stored = Object.assign(defaultSettings(), { labels: ["Kitchen", "Hall", "Centre", "Lounge L", "Lounge R", "Sub"], trimDb: [-3, 0, 0, 0, 0, 0] });
+    this.emu = new AmpEmulator(line => this.deliver(line), stored);
+    this.emu.markSavedOriginal = this.emu.markSaved;
+    this.emu.markSaved = ok => { this.emu.markSavedOriginal(ok); localStorage.setItem(DEMO_STORE, JSON.stringify({ ...this.emu.stored, calibrated: this.emu.calibrated })); };
+    this.blocks = 0; this.errors = 0; this.bursts = 0; this.qualifiedAt = 0; this.lastOptical = null;
+    this.timer = setInterval(() => this.telemetry(), 250);
+  }
+  deliver(line) { setTimeout(() => { if (!this.closed) this.onLine(line); }, 4); }
+  async write(text) { this.emu.receive(text); }
+  telemetry() {
+    const now = performance.now();
+    this.blocks += 94; // 48000 / 128 blocks per second, every 250 ms
+    const opt = this.sim.optical;
+    if (opt !== this.lastOptical) { this.lastOptical = opt; this.qualifiedAt = now + 300; if (opt === "0") this.errors += 3; }
+    if (opt === "burst") this.bursts += 1;
+    const rate = (opt === "44100" || opt === "48000") && now >= this.qualifiedAt && !this.sim.codec ? Number(opt) : 0;
+    this.rate = rate;
+    const cpu = 6.8 + (this.emu.settings.routing === "stereo" ? 1.1 : 0) + Math.random() * 0.4;
+    this.onLine(`codec=${this.sim.codec ? 0 : 1} blocks=${this.blocks} rate=${rate} rxErrors=${this.errors} bursts=${this.bursts} ` +
+      `overruns=0 shortBlocks=0 realigns=0 allocFail=0 displayI2C=${this.sim.display ? 2 : 0} efuseFlt=${this.sim.efuse ? 1 : 0} cpuMax=${cpu.toFixed(1)}%`);
+  }
+  async close() { this.closed = true; clearInterval(this.timer); }
+}
+
+class SerialTransport {
+  constructor(port, onLine, onClose) { this.port = port; this.onLine = onLine; this.onClose = onClose; this.queue = Promise.resolve(); this.closing = false; }
+  async open() {
+    await this.port.open({ baudRate: 115200 });
+    try { await this.port.setSignals({ dataTerminalReady: true, requestToSend: true }); } catch (e) {}
+    this.writer = this.port.writable.getWriter();
+    this.readLoop();
+  }
+  async readLoop() {
+    const decoder = new TextDecoder();
+    let buffer = "";
+    try {
+      while (this.port.readable && !this.closing) {
+        this.reader = this.port.readable.getReader();
+        try {
+          for (;;) {
+            const { value, done } = await this.reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            let nl;
+            while ((nl = buffer.indexOf("\n")) >= 0) {
+              const line = buffer.slice(0, nl).replace(/\r$/, "");
+              buffer = buffer.slice(nl + 1);
+              if (line) this.onLine(line);
+            }
+            if (buffer.length > 4096) buffer = "";
+          }
+        } finally { this.reader.releaseLock(); this.reader = null; }
+      }
+    } catch (e) {
+      if (!this.closing) log(`read error: ${e.message}`, "err");
+    }
+    if (!this.closing) this.onClose();
+  }
+  write(text) {
+    const bytes = new TextEncoder().encode(text);
+    this.queue = this.queue.then(() => this.writer.write(bytes)).catch(e => log(`write error: ${e.message}`, "err"));
+    return this.queue;
+  }
+  async close() {
+    this.closing = true;
+    try { if (this.reader) await this.reader.cancel(); } catch (e) {}
+    try { await this.queue; this.writer.releaseLock(); } catch (e) {}
+    try { await this.port.close(); } catch (e) {}
+  }
+}
+
+/* ---------- protocol ---------- */
+function send(line) {
+  if (!app.transport) return;
+  log(line, "tx");
+  app.transport.write(line + "\n");
+}
+// Commands: uppercase keywords and values so firmware without the protocol ignores the letters.
+const cmd = {
+  vol: v => send(`$VOL ${v}`),
+  mute: on => app.mode === "legacy" ? legacyKey(on ? "m" : (app.legacyState.in === "opt" ? "o" : "a")) : send(`$MUTE ${on ? 1 : 0}`),
+  trim: (ch, v) => send(`$TRIM ${ch} ${v}`),
+  cal: (ch, v) => send(`$CAL ${ch} ${v}`),
+  label: (ch, text) => send(`$LABEL ${ch} ${text}`),
+  xo: hz => app.mode === "legacy" ? legacyKey("c") : send(`$XO ${hz}`),
+  route: r => send(`$ROUTE ${r.toUpperCase()}`),
+  pair: (l, r) => send(`$PAIR ${l} ${r}`),
+  input: v => app.mode === "legacy" ? legacyKey(v === "opt" ? "o" : "a") : send(`$IN ${v.toUpperCase()}`),
+  id: ch => app.mode === "legacy" ? legacyKey(String(ch)) : send(`$ID ${ch}`),
+  save: () => send("$SAVE"),
+  defaults: () => send("$DEFAULTS"),
+};
+function legacyKey(k) {
+  const st = app.legacyState;
+  if (k === "m") st.src = "mute";
+  if (k === "a") { st.src = st.in = "rca"; }
+  if (k === "o") { st.src = st.in = "opt"; }
+  if (k === "c") st.xo = 120;
+  if (/^[1-6]$/.test(k)) { st.src = "id"; st.id = Number(k); }
+  log(k, "tx");
+  app.transport.write(k);
+  render();
+}
+
+function parseKv(text) {
+  const out = {};
+  for (const m of text.matchAll(/(\w+)=([^\s]+)/g)) out[m[1]] = m[2];
+  return out;
+}
+
+let helloTimer = null;
+function onLine(line) {
+  const isTelemetry = /^codec=\d/.test(line);
+  if (!isTelemetry || $("showTelemetry").checked) log(line, line.startsWith("$ERR") ? "err" : "");
+  if (isTelemetry) {
+    const t = parseKv(line);
+    t.cpuMax = parseFloat(t.cpuMax);
+    app.telemetry = t; app.telemetryAt = performance.now();
+    if (app.mode === "connecting" && !helloTimer) helloTimer = setTimeout(checkLegacy, 1500);
+    renderStatus(); renderNow();
+    return;
+  }
+  if (line.startsWith("$HELLO")) {
+    if (app.mode === "connecting") setMode("live");
+    return;
+  }
+  if (line.startsWith("$STATE ")) {
+    const s = parseKv(line.slice(7));
+    app.amp = {
+      src: s.src, input: s.in, mute: s.mute === "1", id: Number(s.id), vol: Number(s.vol), xo: Number(s.xo),
+      route: s.route, pair: (s.pair || "4,5").split(",").map(Number), trim: (s.trim || "").split(",").map(Number), cal: (s.cal || "").split(",").map(Number), calibrated: s.calibrated === "1", saved: s.saved === "1",
+    };
+    render();
+    return;
+  }
+  let m;
+  if ((m = line.match(/^\$LABEL (\d) ?(.*)$/))) {
+    app.labels[Number(m[1]) - 1] = m[2];
+    renderLabels();
+    return;
+  }
+  if (line === "$OK SAVE") toast(app.mode === "demo" ? "Saved (demo memory in this browser)" : "Saved to amplifier");
+  else if (line.startsWith("$ERR")) toast(`Amplifier refused: ${line.slice(5)}`, true);
+}
+function checkLegacy() {
+  helloTimer = null;
+  if (app.mode === "connecting") setMode("legacy");
+}
+
+/* ---------- connection management ---------- */
+// Only one transport may exist: detach the old one before awaiting its close.
+async function dropTransport() {
+  const old = app.transport;
+  app.transport = null;
+  clearTimeout(helloTimer); helloTimer = null;
+  if (old) await old.close();
+}
+
+async function startDemo(reason) {
+  await dropTransport();
+  if (app.transport) return; // another start won the race
+  app.amp = null; app.telemetry = null;
+  app.labels = DEFAULT_LABELS.slice();
+  const demo = new DemoTransport(onLine);
+  Object.assign(demo.sim, { optical: $("dOptical").value, efuse: $("dEfuse").checked, display: $("dDisplay").checked, codec: $("dCodec").checked });
+  app.transport = demo;
+  setMode("demo", reason);
+  demo.write("\n$HELLO\n");
+}
+
+async function connect(port) {
+  await dropTransport();
+  if (app.transport) return;
+  app.amp = null; app.telemetry = null; app.labels = DEFAULT_LABELS.slice();
+  setMode("connecting");
+  const t = new SerialTransport(port, onLine, () => { if (app.transport === t) startDemo("The amplifier disconnected. Showing the demo until it is back."); });
+  try {
+    await t.open();
+  } catch (e) {
+    toast(`Could not open the port: ${e.message}`, true);
+    return startDemo("Could not open the serial port. Close other serial monitors (Arduino, PlatformIO, screen) and try again.");
+  }
+  app.transport = t;
+  t.write("\n$HELLO\n"); // contains no bench command characters, so older firmware ignores it
+  setTimeout(() => {
+    if (app.transport !== t || app.mode !== "connecting" || app.telemetry) return;
+    $("banner").textContent = "The port is open but nothing has arrived. Check that this is the amplifier's Teensy and that no other program is using the port.";
+  }, 3000);
+}
+
+async function chooseAndConnect(anyPort) {
+  try {
+    const port = await navigator.serial.requestPort(anyPort ? {} : { filters: [{ usbVendorId: TEENSY_VID }] });
+    connect(port);
+  } catch (e) {
+    if (e.name !== "NotFoundError") toast(e.message, true);
+  }
+}
+
+async function disconnect() {
+  await startDemo("Disconnected. You are back in the demo.");
+}
+
+function setMode(mode, reason) {
+  app.mode = mode;
+  const pill = $("pill"), text = $("pillText"), banner = $("banner");
+  pill.className = "pill " + { demo: "demo", connecting: "busy", live: "live", legacy: "legacy" }[mode];
+  text.textContent = { demo: "Demo mode", connecting: "Connecting…", live: "Connected", legacy: "Connected · old firmware" }[mode];
+  $("connectBtn").hidden = mode !== "demo";
+  $("disconnectBtn").hidden = mode === "demo";
+  $("demoBox").hidden = mode !== "demo";
+  banner.className = "banner";
+  banner.hidden = false;
+  if (mode === "demo") {
+    const supported = "serial" in navigator;
+    banner.innerHTML = (reason ? `<b>${escapeHtml(reason)}</b> ` : "") + (supported
+      ? "<b>Demo mode.</b> No amplifier is connected, so this page is emulating the firmware. Plug the Teensy into USB and press <b>Connect amplifier</b>."
+      : "<b>Demo mode.</b> This browser has no WebSerial. Open the file in desktop Chrome or Edge to control the amplifier.");
+    if (!supported) $("connectBtn").disabled = true;
+  } else if (mode === "connecting") {
+    banner.textContent = "Port open. Waiting for the amplifier to answer…";
+  } else if (mode === "live") {
+    banner.hidden = true;
+  } else if (mode === "legacy") {
+    banner.className = "banner warn";
+    banner.innerHTML = "<b>This Teensy is running the older bench image without the control protocol.</b> Only mute, input (RCA/optical), 120 Hz crossover and identify work. Rebuild and flash with <code>pio run -d firmware/bench -t upload</code> for volume, trims, routing and saving.";
+    restoreLocalLabels();
+  }
+  render();
+}
+
+function restoreLocalLabels() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LABEL_STORE));
+    if (Array.isArray(saved) && saved.length === OUTPUTS) app.labels = saved;
+  } catch (e) {}
+}
+
+/* ---------- rendering ---------- */
+const dragging = new Set();
+function view() {
+  if (app.mode === "legacy") {
+    const s = app.legacyState;
+    return { src: s.src, input: s.in, mute: s.src === "mute", id: s.id, vol: 0, xo: s.xo, route: "mono", pair: [4, 5], trim: [0, 0, 0, 0, 0, 0], saved: true, legacy: true };
+  }
+  return app.amp;
+}
+
+function setRangeFill(el) {
+  const pct = (el.value - el.min) / (el.max - el.min) * 100;
+  el.style.setProperty("--fill", pct + "%");
+}
+function setSeg(group, value, disabledFn) {
+  for (const b of $(group).querySelectorAll("button")) {
+    b.setAttribute("aria-checked", String(b.dataset.v === String(value)));
+    b.disabled = disabledFn ? disabledFn(b.dataset.v) : false;
+  }
+}
+function fmtDb(v) { return v === 0 ? "0" : `−${Math.abs(v)}`; }
+
+function render() {
+  const v = view();
+  const ready = !!v;
+  const legacy = app.mode === "legacy";
+  document.querySelector("main").classList.toggle("locked", !ready);
+
+  // Master
+  const vol = $("vol");
+  vol.disabled = !ready || legacy;
+  if (ready && !dragging.has(vol)) vol.value = v.vol;
+  $("volRead").textContent = fmtDb(Number(vol.value));
+  setRangeFill(vol);
+  const mute = $("mute");
+  mute.disabled = !ready;
+  mute.setAttribute("aria-pressed", String(ready && v.mute));
+  mute.textContent = ready && v.mute ? "Muted" : "Mute";
+  setSeg("input", ready ? v.input : "", x => !ready || (legacy && x === "auto"));
+
+  // Sound
+  setSeg("xo", ready ? v.xo : "", x => !ready || (legacy && x !== "120"));
+  $("xoOther").textContent = ready && ![100, 120, 140].includes(v.xo) ? `Amplifier is at ${v.xo} Hz (set on the encoder or a bench key)` : "";
+  setSeg("route", ready ? v.route : "", () => !ready || legacy);
+  const stereo = ready && v.route === "stereo";
+  $("pairBox").hidden = !stereo;
+  $("routeHelp").textContent = stereo
+    ? "Two speakers carry left and right (each high-passed); the other three and the sub get the mono mix."
+    : "Every speaker plays the same mono mix (½L + ½R), high-passed; the sub gets the low-passed mix.";
+
+  // Technician calibration control
+  $("calStatus").textContent = ready && v.calibrated ? "Calibrated" : "UNCAL";
+  $("calChannel").disabled = !ready || legacy;
+  $("calGain").disabled = !ready || legacy;
+  $("calForm").querySelector("button").disabled = !ready || legacy;
+  if (ready && v.cal && v.cal.length === 5 && document.activeElement !== $("calGain"))
+    $("calGain").value = v.cal[Number($("calChannel").value) - 1];
+
+  // Strips
+  for (let ch = 1; ch <= OUTPUTS; ch++) {
+    const strip = $(`strip${ch}`);
+    const range = strip.querySelector("input[type=range]");
+    range.disabled = !ready || legacy;
+    if (ready && !dragging.has(range)) range.value = v.trim[ch - 1];
+    strip.querySelector(".trim-read span").textContent = fmtDb(Number(range.value));
+    setRangeFill(range);
+    strip.querySelector("button").disabled = !ready;
+    strip.querySelector("input[type=text]").disabled = !ready;
+    strip.classList.toggle("identifying", ready && v.src === "id" && v.id === ch);
+    const role = strip.querySelector(".role");
+    let r = "Mono", cls = "";
+    if (ch === 6) { r = "Sub · low-pass"; cls = "sub"; }
+    else if (stereo && v.pair[0] === ch) { r = "Left"; cls = "l"; }
+    else if (stereo && v.pair[1] === ch) { r = "Right"; cls = "r"; }
+    role.textContent = r; role.className = "role " + cls;
+  }
+  renderLabels();
+
+  // Save bar
+  const saved = $("savedText"), saveBtn = $("saveBtn");
+  saveBtn.disabled = !ready || legacy;
+  $("defaultsBtn").disabled = !ready || legacy;
+  if (!ready) saved.textContent = app.mode === "connecting" ? "Waiting for the amplifier…" : "–";
+  else if (legacy) saved.textContent = "Saving needs the updated firmware";
+  else saved.textContent = v.saved ? (app.mode === "demo" ? "All settings saved (demo)" : "All settings saved on the amplifier") : "Unsaved changes (lost at power-off)";
+  saved.classList.toggle("dirty", ready && !legacy && !v.saved);
+  renderNow();
+}
+
+function renderPairSelects(v) {
+  for (const [id, val] of [["pairL", v.pair[0]], ["pairR", v.pair[1]]]) {
+    const sel = $(id);
+    sel.innerHTML = "";
+    for (let ch = 1; ch <= 5; ch++) {
+      const o = document.createElement("option");
+      o.value = ch; o.textContent = `SPK ${ch} · ${app.labels[ch - 1]}`;
+      sel.appendChild(o);
+    }
+    sel.value = val;
+  }
+}
+
+function renderLabels() {
+  for (let ch = 1; ch <= OUTPUTS; ch++) {
+    const input = $(`strip${ch}`).querySelector("input[type=text]");
+    if (document.activeElement !== input) input.value = app.labels[ch - 1];
+  }
+  const v = view();
+  if (v && v.route === "stereo" && document.activeElement !== $("pairL") && document.activeElement !== $("pairR")) renderPairSelects(v);
+}
+
+function renderNow() {
+  const v = view(), t = app.telemetry, el = $("now");
+  if (!v) { el.textContent = ""; return; }
+  const rate = t ? Number(t.rate) : 0;
+  const rateText = rate ? `${rate === 44100 ? "44.1" : rate / 1000} kHz` : "";
+  const name = ch => `${escapeHtml(app.labels[ch - 1])} (${ch === 6 ? "Sub" : "SPK " + ch})`;
+  let html;
+  if (v.src === "mute") html = "Muted. The amplifier always starts muted.";
+  else if (v.src === "id") html = `Identification tone on <b>${name(v.id)}</b>. Every other output is silent. Press Mute or pick an input to stop.`;
+  else if (v.src === "auto") html = rate ? `Playing <b>optical ${rateText}</b> (auto)` : "Playing <b>RCA</b> (auto: no valid optical PCM)";
+  else if (v.src === "opt") html = rate ? `Playing <b>optical ${rateText}</b>` : "Optical selected, <b>no valid PCM stream</b>: outputs are silent";
+  else html = "Playing <b>RCA</b>";
+  if (v.legacy && v.src !== "mute") html += " · fixed bench level";
+  el.innerHTML = html;
+}
+
+function renderStatus() {
+  const t = app.telemetry;
+  const set = (id, value, state) => { const el = $(id); el.querySelector(".v").textContent = value; el.dataset.s = state; };
+  if (!t) {
+    for (const id of ["stCodec", "stOptical", "stEfuse", "stDisplay", "stCpu"]) set(id, "–", "");
+    $("stCounters").textContent = "no telemetry";
+    return;
+  }
+  set("stCodec", t.codec === "1" ? "OK" : "Readback failed", t.codec === "1" ? "ok" : "bad");
+  const rate = Number(t.rate);
+  set("stOptical", rate ? `${rate === 44100 ? "44.1" : rate / 1000} kHz PCM` : "No valid PCM", rate ? "ok" : "");
+  set("stEfuse", t.efuseFlt === "1" ? "FAULT" : "OK", t.efuseFlt === "1" ? "bad" : "ok");
+  const d = Number(t.displayI2C);
+  set("stDisplay", d === 0 ? "OK" : d === 2 ? "Not found" : `Error ${d}`, d === 0 ? "ok" : "warn");
+  set("stCpu", Number.isFinite(t.cpuMax) ? `${t.cpuMax.toFixed(1)} %` : "–", t.cpuMax > 80 ? "bad" : t.cpuMax > 60 ? "warn" : "ok");
+  $("stCounters").innerHTML = `rxErr ${t.rxErrors} · bursts ${t.bursts}<br> overrun ${t.overruns} · short ${t.shortBlocks}<br> realign ${t.realigns} · alloc ${t.allocFail}`;
+}
+setInterval(() => { $("status").classList.toggle("stale", !app.telemetry || performance.now() - app.telemetryAt > 1500); }, 500);
+
+/* ---------- build the speaker strips ---------- */
+function buildStrips() {
+  const box = $("strips");
+  for (let ch = 1; ch <= OUTPUTS; ch++) {
+    const strip = document.createElement("div");
+    strip.className = "strip"; strip.id = `strip${ch}`;
+    strip.innerHTML = `
+      <div class="top"><span class="ch">${ch === 6 ? "SUB" : "SPK " + ch}</span><span class="role"></span></div>
+      <input type="text" maxlength="15" spellcheck="false" aria-label="${ch === 6 ? "Sub" : "Speaker " + ch} room label">
+      <div class="trim-read"><span>0</span><small>dB</small></div>
+      <input type="range" min="-30" max="0" step="1" value="0" aria-label="${ch === 6 ? "Sub" : "Speaker " + ch} trim in dB">
+      <button class="btn small" type="button">Identify</button>`;
+    box.appendChild(strip);
+    const range = strip.querySelector("input[type=range]");
+    bindRange(range, v => { strip.querySelector(".trim-read span").textContent = fmtDb(v); }, v => cmd.trim(ch, v));
+    const text = strip.querySelector("input[type=text]");
+    text.addEventListener("input", () => {
+      const clean = text.value.replace(/[^\x20-\x7e]/g, "").slice(0, 15);
+      if (clean !== text.value) text.value = clean;
+    });
+    const commit = () => {
+      const value = text.value.trim();
+      if (value === app.labels[ch - 1]) return;
+      app.labels[ch - 1] = value || DEFAULT_LABELS[ch - 1];
+      text.value = app.labels[ch - 1];
+      if (app.mode === "legacy") { localStorage.setItem(LABEL_STORE, JSON.stringify(app.labels)); render(); }
+      else cmd.label(ch, value);
+    };
+    text.addEventListener("change", commit);
+    text.addEventListener("keydown", e => { if (e.key === "Enter") text.blur(); if (e.key === "Escape") { text.value = app.labels[ch - 1]; text.blur(); } });
+    strip.querySelector("button").addEventListener("click", () => cmd.id(ch));
+  }
+}
+
+// Range inputs send at most every 60 ms while dragging, and once more on release.
+function bindRange(el, preview, commit) {
+  let timer = null, last = null;
+  const flush = () => { timer = null; const v = Number(el.value); if (v !== last) { last = v; commit(v); } };
+  el.addEventListener("pointerdown", () => { dragging.add(el); last = null; });
+  el.addEventListener("input", () => { setRangeFill(el); preview(Number(el.value)); if (!timer) timer = setTimeout(flush, 60); });
+  el.addEventListener("change", () => { clearTimeout(timer); flush(); dragging.delete(el); last = null; });
+  el.addEventListener("pointerup", () => setTimeout(() => dragging.delete(el), 200));
+}
+
+/* ---------- log, toast ---------- */
+function log(text, cls) {
+  const box = $("log");
+  const row = document.createElement("div");
+  if (cls) row.className = cls;
+  const time = new Date().toTimeString().slice(0, 8);
+  row.innerHTML = `<span class="tm">${time}</span> ${cls === "tx" ? "→ " : ""}${escapeHtml(text)}`;
+  const atEnd = box.scrollTop + box.clientHeight >= box.scrollHeight - 8;
+  box.appendChild(row);
+  while (box.childNodes.length > 400) box.removeChild(box.firstChild);
+  if (atEnd) box.scrollTop = box.scrollHeight;
+}
+let toastTimer = null;
+function toast(text, bad) {
+  const el = $("toast");
+  el.textContent = text; el.className = "toast show" + (bad ? " bad" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = "toast" + (bad ? " bad" : ""); }, 2600);
+}
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+/* ---------- wire up controls ---------- */
+buildStrips();
+bindRange($("vol"), v => { $("volRead").textContent = fmtDb(v); }, v => cmd.vol(v));
+$("mute").addEventListener("click", () => { const v = view(); if (v) cmd.mute(!v.mute); });
+$("calChannel").addEventListener("change", () => { const v = view(); if (v && v.cal?.length === 5) $("calGain").value = v.cal[Number($("calChannel").value)-1]; });
+$("calForm").addEventListener("submit", e => { e.preventDefault(); const gain = Number($("calGain").value); if (Number.isInteger(gain) && gain >= 550 && gain <= 1000) cmd.cal(Number($("calChannel").value), gain); });
+for (const [group, fn] of [["input", v => cmd.input(v)], ["xo", v => cmd.xo(Number(v))], ["route", v => cmd.route(v)]])
+  $(group).addEventListener("click", e => { const b = e.target.closest("button"); if (b && !b.disabled) fn(b.dataset.v); });
+for (const id of ["pairL", "pairR"]) $(id).addEventListener("change", () => {
+  const v = view(); if (!v) return;
+  let l = Number($("pairL").value), r = Number($("pairR").value);
+  if (l === r) { if (id === "pairL") r = v.pair[0]; else l = v.pair[1]; } // picking the other side's speaker swaps them
+  cmd.pair(l, r);
+});
+$("saveBtn").addEventListener("click", () => cmd.save());
+$("defaultsBtn").addEventListener("click", () => { if (confirm("Restore default volume, trims, labels, crossover, routing and input? Nothing is stored until you press Save to Amp.")) cmd.defaults(); });
+$("connectBtn").addEventListener("click", e => chooseAndConnect(e.shiftKey));
+$("disconnectBtn").addEventListener("click", disconnect);
+$("cmdForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const text = $("cmdInput").value;
+  if (!text || !app.transport) return;
+  if (text.length === 1) { log(text, "tx"); app.transport.write(text); } else send(text);
+  $("cmdInput").value = "";
+});
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input[type=text], input:not([type]), select, textarea")) return;
+  if (e.key === "m" || e.key === "M") $("mute").click();
+});
+
+// Demo-only simulation controls.
+const sim = () => app.mode === "demo" && app.transport ? app.transport.sim : null;
+$("dOptical").addEventListener("change", e => { if (sim()) sim().optical = e.target.value; });
+$("dEfuse").addEventListener("change", e => { if (sim()) sim().efuse = e.target.checked; });
+$("dDisplay").addEventListener("change", e => { if (sim()) sim().display = e.target.checked; });
+$("dCodec").addEventListener("change", e => { if (sim()) sim().codec = e.target.checked; });
+$("dReset").addEventListener("click", () => { localStorage.removeItem(DEMO_STORE); startDemo("Demo memory cleared."); });
+
+/* ---------- start ---------- */
+(async function start() {
+  await startDemo();
+  if (!("serial" in navigator)) return;
+  const isTeensy = port => (port.getInfo().usbVendorId || 0) === TEENSY_VID;
+  navigator.serial.addEventListener("connect", e => {
+    if (app.mode === "demo" && isTeensy(e.target)) { toast("Amplifier plugged in"); connect(e.target); }
+  });
+  navigator.serial.addEventListener("disconnect", e => {
+    if (app.transport && app.transport.port === e.target) startDemo("The amplifier was unplugged. Showing the demo until it is back.");
+  });
+  // Reconnect to a Teensy this browser was already allowed to use.
+  const ports = await navigator.serial.getPorts();
+  const teensy = ports.find(isTeensy) || (ports.length === 1 ? ports[0] : null);
+  if (teensy) connect(teensy);
+})();
+</script>
+</body>
+</html>

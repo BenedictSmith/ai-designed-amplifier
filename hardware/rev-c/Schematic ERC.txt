@@ -1,0 +1,49 @@
+ERC report (2026-11-27T12:47:34, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+[lib_symbol_mismatch]: Symbol 'LED' doesn't match copy in library 'Device'
+    ; warning
+    @(440.69 mm, 229.87 mm): Symbol D100 [LED]
+[lib_symbol_mismatch]: Symbol 'LED' doesn't match copy in library 'Device'
+    ; warning
+    @(440.69 mm, 229.87 mm): Symbol D300 [LED]
+[lib_symbol_mismatch]: Symbol 'LED' doesn't match copy in library 'Device'
+    ; warning
+    @(280.67 mm, 270.51 mm): Symbol D4 [LED]
+[lib_symbol_mismatch]: Symbol 'LED' doesn't match copy in library 'Device'
+    ; warning
+    @(317.50 mm, 270.51 mm): Symbol D5 [LED]
+[lib_symbol_mismatch]: Symbol 'LED' doesn't match copy in library 'Device'
+    ; warning
+    @(440.69 mm, 229.87 mm): Symbol D200 [LED]
+
+***** Sheet /Power stage 1/
+
+***** Sheet /Mechanical/
+
+***** Sheet /Speaker filters and terminals/
+
+***** Sheet /Power stage 2/
+
+***** Sheet /Power stage 3/
+
+***** Sheet /Codec and analogue inputs/
+
+***** Sheet /DAC to power stages/
+
+***** Sheet /Processor and controls/
+
+***** Sheet /DC entry and rails/
+
+***** Sheet /Powered subwoofer output/
+
+***** Sheet /Measurement points/
+
+ ** ERC messages: 5  Errors 0  Warnings 5
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

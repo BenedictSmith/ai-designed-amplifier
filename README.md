@@ -1,0 +1,47 @@
+# Five-channel Class-D amplifier, designed by AI models
+
+A one-off amplifier for a set of five passive ceiling speakers and a powered subwoofer: three TI TPA3116D2 bridge
+amplifiers on a 4-layer board, a 24 V adapter with an eFuse, a PCM3168A codec and a Teensy 4.0 for DSP and control.
+
+The schematic, layout, BOM and firmware were produced by AI models (Anthropic Claude, OpenAI Codex, Google Gemini).
+The owner is not an electrical engineer. Everything here is published so that people who are can look at it and say
+what is wrong.
+
+**Status: not built.** No board has been fabricated, powered or measured. Nothing here has been checked for thermal
+behaviour, EMC or safety, and no qualified engineer has signed it off. Please do not build it as a finished design.
+
+## What is here
+
+| Path | What |
+|---|---|
+| `hardware/rev-d/` | Current design: KiCad 10 schematic (12 sheets), 4-layer board, BOM, notes |
+| `hardware/rev-c/` | The earlier revision, exactly as it was when three AI reviewers reviewed it blind |
+| `firmware/` | Teensy 4.0 bench firmware (line level only; it never enables the power stages) with host tests |
+| `docs/REVIEW-SUMMARY.md` | What was reviewed, what was found, what was fixed, what is still open |
+| `docs/FIX-PASS.md` | Every fix from Rev C to Rev D, with the arithmetic and datasheet references |
+| `hardware/rev-d/LAYOUT-UPDATE.md` | Every layout change for Rev D, with before/after plots |
+
+To look at the board without installing anything, open the KiCad files in KiCanvas (https://kicanvas.org) by pasting
+the GitHub URL of `hardware/rev-d/amplifier.kicad_pcb` or `amplifier.kicad_sch`. With KiCad 10, open
+`hardware/rev-d/amplifier.kicad_pro`.
+
+## How it was checked, in short
+
+- A blind review of Rev C by three models from different labs, with 11 faults planted to measure how well each
+  reviewer finds things. Together they found all 11 and four real serious faults; each alone found only one to three
+  of the four.
+- Fixes by one model, re-checked by two others. The checks found new faults introduced by the fixes themselves.
+- KiCad ERC and DRC (with schematic/board parity) after every change, plus worst-case calculations, ratings,
+  copper-current and plane-integrity checks written for this project. These found problems that ERC and DRC pass:
+  details in `docs/REVIEW-SUMMARY.md`.
+
+None of that replaces a board on a bench or an engineer's judgement.
+
+## Comments
+
+Please open an issue for anything you find, however small: a wrong value, a layout habit you would not accept, a
+reason it will not pass EMC, a part you would not use. Saying which file and reference designator helps.
+
+## Licence
+
+To be decided before the first public push.

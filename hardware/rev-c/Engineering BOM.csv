@@ -1,0 +1,89 @@
+References,Quantity,Value,Footprint,Candidate MPN,Supplier item or product ID,Observed stock,Source,Status
+U1 U2 U3,3,TPA3116D2DAD,Package_SO:TSSOP-32_6.1x11mm_P0.65mm,TPA3116D2DADR,C50144,15113,https://jlcpcb.com/partdetail/C50144,JLCPCB inventory snapshot
+C101 C102 C103 C104 C201 C202 C203 C204 C301 C302 C303 C304,12,220n 50V C0G,Capacitor_SMD:C_1206_3216Metric,GRM31C5C1H224JE02L,DigiKey GRM31C5C1H224JE02L,,https://www.digikey.com/en/products/detail/murata-electronics/GRM31C5C1H224JE02L/4905528,Active SMD C0G replacement; reconfirm stock
+C105 C106 C107 C108 C205 C206 C207 C208 C305 C306 C307 C308,12,220n 25V X7R,Capacitor_SMD:C_0603_1608Metric,GCM188R71E224KA55D,DigiKey GCM188R71E224KA55D,,https://www.digikey.com/en/products/detail/murata-electronics/GCM188R71E224KA55D/4904884,125C automotive X7R replacement; reconfirm stock
+C109 C110 C111 C112 C209 C210 C211 C212 C309 C310,10,330p C0G,Capacitor_SMD:C_0603_1608Metric,CL10C331JB8NNNC,C1664,755565,https://jlcpcb.com/partdetail/C1664,JLCPCB inventory snapshot
+R101 R102 R103 R104 R201 R202 R203 R204 R301 R302,10,10R,Resistor_SMD:R_0805_2012Metric,CRCW080510R0FKEAHP,C844598,195669,https://jlcpcb.com/partdetail/C844598,JLCPCB inventory snapshot
+R105 R106 R115 R205 R206 R215 R305 R306 R315 R508 R509 R510,12,1k,Resistor_SMD:R_0603_1608Metric,0603WAF1001T5E,C21190,37621150,https://jlcpcb.com/partdetail/C21190,JLCPCB inventory snapshot
+R107 R108 R207 R208 R307 R308 R401 R402 R403 R404 R507 R610 R611 R511 R512 R513,16,10k,Resistor_SMD:R_0603_1608Metric,0603WAF1002T5E,C25804,39847192,https://jlcpcb.com/partdetail/C25804,JLCPCB inventory snapshot
+C113 C114 C213 C214 C313 C314,6,1u 10V,Capacitor_SMD:C_0603_1608Metric,AC0603KRX7R8BB105,C726560,1832,https://jlcpcb.com/partdetail/C726560,JLCPCB inventory snapshot
+R109 R111 R209 R211 R309 R311 R617 R627,8,100k,Resistor_SMD:R_0603_1608Metric,AT0603FRE07100KL,C856607,539,https://jlcpcb.com/partdetail/C856607,JLCPCB inventory snapshot
+R110 R423 R424 R426 R427 R429 R430 R432 R433 R435 R436,11,5k6,Resistor_SMD:R_0603_1608Metric,0603WAF5601T5E,C23189,624458,https://jlcpcb.com/partdetail/C23189,JLCPCB inventory snapshot
+C115 C116 C215 C216 C315 C316,6,1u 16V,Capacitor_SMD:C_0603_1608Metric,AC0603KRX7R8BB105,C726560,1832,https://jlcpcb.com/partdetail/C726560,JLCPCB inventory snapshot
+R112 R212 R312,3,56k,Resistor_SMD:R_0603_1608Metric,0603WAF5602T5E,LCSC 0603WAF5602T5E,,https://jlcpcb.com/partdetail/C23206,Standard 0603 1% resistor; reconfirm stock
+C117 C120 C217 C220 C317 C320,6,220u 50V,Capacitor_SMD:CP_Elec_10x10.5,EEE-FK1H221P,DigiKey product 765981,7054,https://www.digikey.ie/en/products/detail/panasonic-industry/EEE-FK1H221P/765981,Indexed distributor stock; reconfirm
+C118 C121 C218 C221 C318 C321,6,100n 50V,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RAC7411,C599650,7648,https://jlcpcb.com/partdetail/C599650,JLCPCB inventory snapshot
+C119 C122 C219 C222 C319 C322,6,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,GRM1885C1H102JA01D,C77026,18216,https://jlcpcb.com/partdetail/C77026,JLCPCB inventory snapshot
+H1 H2 H3 H4 H5 H6,6,M2.5 spreader,Amp:Spreader_M2_5,PCB feature,,,,PCB feature
+L1 L2 L3 L4 L5 L6 L7 L8 L9 L10,10,10uH SRP1245A-100M,Inductor_SMD:L_Bourns_SRP1245A,SRP1245A-100M,DigiKey product 4876604,533,https://www.digikey.ca/en/products/detail/bourns-inc/SRP1245A-100M/4876604,Indexed distributor stock; reconfirm
+C1 C2 C3 C4 C5 C6 C7 C8 C9 C10,10,680n 100V X7R,Capacitor_SMD:C_1206_3216Metric,NM1206B684K101CEGN,C710483,1789,https://jlcpcb.com/partdetail/C710483,JLCPCB inventory snapshot
+J1 J2 J3 J4 J5,5,Speaker plug header,"Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",1757242,DigiKey product 260474,33350,https://www.digikey.com/en/products/detail/phoenix-contact/1757242/260474,Indexed distributor stock; reconfirm
+R210 R213 R310 R313,4,51k,Resistor_SMD:R_0603_1608Metric,SC0603F5102F2BNRH,C5140993,4110,https://jlcpcb.com/partdetail/C5140993,JLCPCB inventory snapshot
+U4,1,PCM3168APAP,Amp:PCM3168A_PAP64,PCM3168APAP,C1521535,4,https://jlcpcb.com/partdetail/C1521535,JLCPCB inventory snapshot
+C401 C402 C403 C404 C405 C406 C501,7,100n 16V,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RAC7411,C599650,7648,https://jlcpcb.com/partdetail/C599650,JLCPCB inventory snapshot
+C407 C408 C409 C410 C411 C412 C508 C602 C610,9,10u 16V,Capacitor_SMD:C_0805_2012Metric,0805X106M250NT,C669099,266435,https://jlcpcb.com/partdetail/C669099,JLCPCB inventory snapshot
+J7,1,RCA L / R,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,B4B-XH-A(LF)(SN),C144395,489984,https://jlcpcb.com/partdetail/C144395,JLCPCB inventory snapshot
+C413 C415,2,2.2u film,Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,MKS2B042201F00JSSD,DigiKey product 16692903,26,https://www.digikey.com/en/products/detail/taw-electronics-inc/MKS2B042201F00JSSD/16692903,Indexed distributor stock; reconfirm
+C414 C416 C612 C613,4,220p C0G,Capacitor_SMD:C_0603_1608Metric,CC0603JRNPO9BN221,C106210,457155,https://jlcpcb.com/partdetail/C106210,JLCPCB inventory snapshot
+R425 R428 R431 R434 R437,5,6k04,Resistor_SMD:R_0603_1608Metric,0603WAF6041T5E,C25977,74114,https://jlcpcb.com/partdetail/C25977,JLCPCB inventory snapshot
+C421 C422 C423 C424 C425,5,680p C0G,Capacitor_SMD:C_0603_1608Metric,CC0603JRNPO9BN681,C107055,852218,https://jlcpcb.com/partdetail/C107055,JLCPCB inventory snapshot
+A1,1,Teensy 4.0,Amp:Teensy40,DEV-15583,Mouser DEV-15583,330,https://www.mouser.com/en/ProductDetail/474-DEV-15583,Indexed distributor stock; reconfirm
+R501 R502 R503 R504 R408 R514 R515,7,33R,Resistor_SMD:R_0603_1608Metric,AR03BTCX0330,C2828629,5172,https://jlcpcb.com/partdetail/C2828629,JLCPCB inventory snapshot
+R505 R506 R516 R517,4,4k7,Resistor_SMD:R_0603_1608Metric,0603WAF4701T5E,C23162,18008250,https://jlcpcb.com/partdetail/C23162,JLCPCB inventory snapshot
+J8,1,Encoder + display,Connector_JST:JST_XH_B7B-XH-A_1x07_P2.50mm_Vertical,B7B-XH-A(LF)(SN),C144398,17604,https://jlcpcb.com/partdetail/C144398,JLCPCB inventory snapshot
+C503,1,10u 10V,Capacitor_SMD:C_0805_2012Metric,0805X106M250NT,C669099,266435,https://jlcpcb.com/partdetail/C669099,JLCPCB inventory snapshot
+J6,1,24V DC INPUT,Connector_Molex:Molex_Mini-Fit_Jr_5569-02A1_2x01_P4.20mm_Horizontal,39-29-1028,Mouser 39-29-1028,3549,https://www.mouser.com/en/ProductDetail/Molex/39-29-1028,Indexed distributor stock; reconfirm
+F1,1,8A time lag 0218008,Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal,0218008.MXP,DigiKey 0218008.MXP,,https://www.digikey.com/en/products/detail/littelfuse-inc/0218008-MXP/777389,Standard 5x20mm 8A time-lag glass fuse (I2t 341.5 A2s); reconfirm stock
+Q1,1,SQD50P06-15L,Package_TO_SOT_SMD:TO-252-2,SQD50P06-15L-GE3,DigiKey SQD50P06-15L-GE3,,https://www.digikey.com/en/products/detail/vishay-siliconix/SQD50P06-15L-GE3/4006684,-60V -50A 15.5mOhm DPAK clearing SMBJ26CA 42.1V clamp; reconfirm stock
+R601 R619,2,47k,Resistor_SMD:R_0603_1608Metric,0603WAF4702T5E,C25819,2693691,https://jlcpcb.com/partdetail/C25819,JLCPCB inventory snapshot
+D1,1,BZT52C12,Diode_SMD:D_SOD-123,BZT52C12-7-F,Mouser BZT52C12-7-F,374,https://www.mouser.com/en/ProductDetail/Diodes-Incorporated/BZT52C12-7-F,Indexed distributor stock; reconfirm
+U7,1,TSR 1-2450,Converter_DCDC:Converter_DCDC_TRACO_TSR-1_THT,TSR 1-2450,C53183920,625,https://jlcpcb.com/partdetail/C53183920,JLCPCB inventory snapshot
+C601,1,10u 50V,Capacitor_SMD:C_1206_3216Metric,CL31A106KBHNNNE,C13585,3714072,https://jlcpcb.com/partdetail/C13585,JLCPCB inventory snapshot
+C603,1,22u 10V,Capacitor_SMD:C_1206_3216Metric,CL31A226KAHNNNE,C12891,2476298,https://jlcpcb.com/partdetail/C12891,JLCPCB inventory snapshot
+U8,1,L7812CD2T,Package_TO_SOT_SMD:TO-263-2,L7812CD2T-TR,DigiKey product 585702,18518,https://www.digikey.com/en/products/detail/stmicroelectronics/L7812CD2T-TR/585702,Indexed distributor stock; reconfirm
+C604,1,330n 50V,Capacitor_SMD:C_0603_1608Metric,0603B334K500CT,C296028,10236,https://jlcpcb.com/partdetail/C296028,JLCPCB inventory snapshot
+C605 C611,2,100n 25V,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RAC7411,C599650,7648,https://jlcpcb.com/partdetail/C599650,JLCPCB inventory snapshot
+U9,1,TLV9352ID,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,TLV9352IDR,DigiKey product 12165139,237,https://www.digikey.com/en/products/detail/texas-instruments/tlv9352idr/12165139,Indexed distributor stock; reconfirm
+R612 R614,2,20k 0.1%,Resistor_SMD:R_0603_1608Metric,RT0603BRD0720KL,C723637,97633,https://jlcpcb.com/partdetail/C723637,JLCPCB inventory snapshot
+R613 R615,2,14k 0.1%,Resistor_SMD:R_0603_1608Metric,RT0603BRB0714KL,C860122,3778,https://jlcpcb.com/partdetail/C860122,JLCPCB inventory snapshot
+C614,1,10u 25V bipolar,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,ECE-A1EN100U,C1589688,247,https://jlcpcb.com/partdetail/C1589688,JLCPCB inventory snapshot
+R616,1,100R,Resistor_SMD:R_0603_1608Metric,SR0603FR-7T100RL,C873671,80492,https://jlcpcb.com/partdetail/C873671,JLCPCB inventory snapshot
+K1,1,G5V-1-DC5,Relay_THT:Relay_SPDT_Omron_G5V-1,G5V-1-DC5,DigiKey product 87831,29241,https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/G5V-1-DC5/87831,Indexed distributor stock; reconfirm
+Q2,1,MMBT3904,Package_TO_SOT_SMD:SOT-23,MMBT3904LT1G,C81464,1245204,https://jlcpcb.com/partdetail/C81464,JLCPCB inventory snapshot
+R618,1,680R,Resistor_SMD:R_0603_1608Metric,0603WAF6800T5E,C23231,,https://jlcpcb.com/partdetail/C23231,Standard 0603 1% resistor; reconfirm stock
+D2,1,1N4148W,Diode_SMD:D_SOD-123,1N4148W-7-F,DigiKey product 815280,1095585,https://www.digikey.com/en/products/detail/diodes-incorporated/1N4148W-7-F/815280,Indexed distributor stock; reconfirm
+J9,1,SUB OUT,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,B2B-XH-A(LF)(SN),C158012,430620,https://jlcpcb.com/partdetail/C158012,JLCPCB inventory snapshot
+H7 H8,2,Rear chassis bond,Amp:Chassis_bond_M3,PCB feature,,,,PCB feature
+H9 H10,2,M3 chassis,Amp:Chassis_M3,PCB feature,,,,PCB feature
+R114 R214 R314,3,10R,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710RL,DigiKey RC0603FR-0710RL,,https://www.digikey.com/en/products/detail/yageo/RC0603FR-0710RL/726880,Standard 0603 1% resistor; reconfirm stock
+C123 C223 C323,3,1u 50V,Capacitor_SMD:C_0805_2012Metric,CL21B105KBFNNNE,C28323,3612638,https://jlcpcb.com/partdetail/C28323,JLCPCB inventory snapshot
+C22 C23 C41 C24 C25 C42 C26 C27 C43 C28 C29 C44 C30 C31 C45,15,1n 100V C0G,Capacitor_SMD:C_0603_1608Metric,CC0603JRNPO0BN102,C113793,74021,https://jlcpcb.com/partdetail/C113793,JLCPCB inventory snapshot
+C450 C451 C452 C453 C454 C455 C456 C457 C458 C459 C460 C461 C621,13,100n,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RAC7411,C599650,7648,https://jlcpcb.com/partdetail/C599650,JLCPCB inventory snapshot
+U5,1,FCR684205R,Amp:ORJ5_FCR684205R,FCR684205R,DigiKey product 15283094,1093,https://www.digikey.co.uk/en/products/detail/cliff-electronic-components-ltd/FCR684205R/15283094,Indexed distributor stock; reconfirm
+JP1,1,Board power shunt,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,DigiKey product 4846823,432769,https://www.digikey.jp/en/products/detail/w%C3%BCrth-elektronik/61300211121/4846823,Indexed distributor stock; reconfirm
+J10,1,Debug TX3,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,DigiKey product 4846823,432769,https://www.digikey.jp/en/products/detail/w%C3%BCrth-elektronik/61300211121/4846823,Indexed distributor stock; reconfirm
+C504 C505 C506,3,10n,Capacitor_SMD:C_0603_1608Metric,0603B103K160CT,C163173,12768,https://jlcpcb.com/partdetail/C163173,JLCPCB inventory snapshot
+F2,1,250mA PTC,Fuse:Fuse_1206_3216Metric,1206L025/24WR,DigiKey 1206L025/24WR,,https://www.digikey.com/en/products/detail/littelfuse-inc/1206L025-24WR/5047315,Lower-resistance 250mA hold PTC for panel rail; reconfirm stock
+D510 D511 D512 D513 D514 D515,6,PESD3V3U1UL,Diode_SMD:D_SOD-882,"PESD3V3U1UL,315","Mouser PESD3V3U1UL,315",14970,https://www.mouser.co.uk/en/ProductDetail/Nexperia/PESD3V3U1UL315,Indexed distributor stock; reconfirm
+D3,1,SMBJ26CA bidir,Diode_SMD:D_SMB,SMBJ26CA,DigiKey product 286001,47188,https://www.digikey.com/en/products/detail/littelfuse-inc/SMBJ26CA/286001,Indexed distributor stock; reconfirm
+C620,1,1u 100V,Capacitor_SMD:C_1206_3216Metric,GCM31CR72A105KA03L,C408556,603,https://jlcpcb.com/partdetail/C408556,JLCPCB inventory snapshot
+U10,1,TPS26631PWPT,Package_SO:HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP3.4x6.5mm_Mask2.96x2.96mm,TPS26631PWPT,DigiKey product 12165230,344,https://www.digikey.com/en/products/detail/texas-instruments/TPS26631PWPT/12165230,Indexed distributor stock; reconfirm
+R620,1,215k 0.1%,Resistor_SMD:R_0603_1608Metric,RT0603BRD07215KL,Mouser RT0603BRD07215KL,,https://www.mouser.com/ProductDetail/YAGEO/RT0603BRD07215KL,Sets TPS26631 OVP to 27.0 V nominal; reconfirm stock
+R621,1,10k 0.1%,Resistor_SMD:R_0603_1608Metric,TNPU060310K0BZEN00,C844259,6356,https://jlcpcb.com/partdetail/C844259,JLCPCB inventory snapshot
+R622,1,3k01 0.1%,Resistor_SMD:R_0603_1608Metric,RT0603BRB073K01L,C705708,148,https://jlcpcb.com/partdetail/C705708,JLCPCB inventory snapshot
+U11,1,TSR 1-2465,Converter_DCDC:Converter_DCDC_TRACO_TSR-1_THT,TSR 1-2465,DigiKey product 9383645,1071,https://www.digikey.com/en/products/detail/traco-power/TSR-1-2465/9383645,Indexed distributor stock; reconfirm
+U12,1,LT1963AEQ,Package_TO_SOT_SMD:TO-263-5_TabPin3,LT1963AEQ#PBF,C20415348,87,https://jlcpcb.com/partdetail/C20415348,JLCPCB inventory snapshot
+R623,1,3k16 0.1%,Resistor_SMD:R_0603_1608Metric,RT0603BRD073K16L,C861373,48197,https://jlcpcb.com/partdetail/C861373,JLCPCB inventory snapshot
+R624,1,1k 0.1%,Resistor_SMD:R_0603_1608Metric,RT0603BRD071KL,C110776,837432,https://jlcpcb.com/partdetail/C110776,JLCPCB inventory snapshot
+C622,1,10u 16V,Capacitor_SMD:C_1206_3216Metric,C1206C106K3RACAUTO,C2171160,18949,https://jlcpcb.com/partdetail/C2171160,JLCPCB inventory snapshot
+R625,1,15k,Resistor_SMD:R_0603_1608Metric,RT0603BRB0715KL,C723653,4529,https://jlcpcb.com/partdetail/C723653,JLCPCB inventory snapshot
+D4 D5,2,Green LED,LED_SMD:LED_0805_2012Metric,LTST-C170KGKT,C98221,136721,https://jlcpcb.com/partdetail/C98221,JLCPCB inventory snapshot
+R626,1,2k2,Resistor_SMD:R_0603_1608Metric,SR0603FR-072K2L,C6230105,4470,https://jlcpcb.com/partdetail/C6230105,JLCPCB inventory snapshot
+D100 D200 D300,3,Red LED,LED_SMD:LED_0805_2012Metric,LTST-C170KRKT,C94868,57183,https://jlcpcb.com/partdetail/C94868,JLCPCB inventory snapshot
+D410 D411 D412,3,DESD5V0S1BA bidir,Diode_SMD:D_SOD-323,DESD5V0S1BA-7,DigiKey product 3451525,105480,https://www.digikey.com/en/products/detail/diodes-incorporated/DESD5V0S1BA-7/3451525,Indexed distributor stock; reconfirm
+R710,1,0R link,Resistor_SMD:R_0603_1608Metric,0603WAF0000T5E,C21189,14497130,https://jlcpcb.com/partdetail/C21189,JLCPCB inventory snapshot
+C710,1,10n DNP,Capacitor_SMD:C_0603_1608Metric,0603B103K201NT,C2961266,8073,https://jlcpcb.com/partdetail/C2961266,DNP
+TP100 TP101 TP102 TP103 TP104 TP105 TP200 TP201 TP202 TP203 TP204 TP205 TP206 TP207 TP208 TP300 TP301 TP302 TP303 TP304 TP305 TP306 TP307 TP308 TP309 TP310 TP311 TP400 TP401 TP500 TP501 TP502 TP503 TP600,34,Test pad,TestPoint:TestPoint_Pad_D1.5mm,Bare copper pad,,,,PCB feature
+TP106 TP209 TP312 TP402 TP504 TP601,6,Scope ground loop,TestPoint:TestPoint_Keystone_5000-5004_Miniature,5001,DigiKey product 255327,1089821,https://www.digikey.com/en/products/detail/keystone-electronics/5001/255327,Indexed distributor stock; reconfirm
+C507,1,30p C0G,Capacitor_SMD:C_0603_1608Metric,0603CG300F500NT,C501847,19921,https://jlcpcb.com/partdetail/C501847,JLCPCB inventory snapshot
+F1-clips,2,5 x 20 mm fuse clip,Hardware for F1,3517,36-3517-ND,64629,https://www.digikey.com/en/products/detail/keystone-electronics/3517/316010,Indexed distributor stock; reconfirm
