@@ -1,0 +1,39 @@
+FABRICATION HOLD — 26 November 2026. Rev B is archived for design review. Do not order or assemble this revision. See PCB-REVIEW.md and DEVELOPMENT-PLAN.md in the project root.
+
+CANTON FIVE-CHANNEL AMPLIFIER  |  REVISION B
+Prototype PCB and assembly handover
+
+Application
+Five separate passive Canton Movie 260 speaker runs cover several rooms. J1 to J5 each drive one two-wire loudspeaker. Both terminals switch. Keep each pair independent, including its minus conductor. J9 feeds the Canton powered sub through a panel RCA jack. The sub keeps its own mains supply.
+
+Board and assembly
+178 x 152 mm rectangular board, four copper layers, 1.6 mm FR-4 nominal. Quote 35 um copper on each layer, lead-free assembly, solder mask on both faces and electrical bare-board continuity testing. The layer order is front copper, PGND, mixed 24 V distribution and signals, back copper. Use both paste layers. The four 3.2 mm corner holes are for M3 enclosure supports. Dimensions and connector positions come from Edge.Cuts, the drill files and the native CAD. Check the chosen enclosure against the actual connector bodies, terminal screwdriver access, cable exits and USB plug before cutting metal.
+
+U1 through U3 have an exposed pad on the top of the DAD package. Use a machined or formed spreader with raised contact areas and suitable thermal-interface material. Each pair of 2.7 mm holes near a bridge is for the insulated spreader fixings. Clear the electrolytics, capacitors and solder joints. The spreader profile, clamping force and enclosure heat path require a mechanical drawing and a closed-case temperature test. U4 has a separate exposed ground land underneath. The nine-window stencil pattern leaves space between paste apertures for two thermal vias. Have the assembler confirm the via treatment and paste process for this land.
+
+A1 uses two soldered 1 x 14 headers at 2.54 mm pitch. Locate the Teensy with USB at the end of the footprint nearest the optical connector edge. Isolate VUSB from VIN on the Teensy before assembly. Verify the separation with an ohmmeter before connecting a PC. Apply the board’s 24 V supply for in-system programming. The module, headers and front-panel harness are separate assembly line items. The two fixing legs on U5 must be soldered. Confirm connector pin 1 on the assembler’s placement preview. For the L7812 regulator, monitor case temperature with a sustained subwoofer tone.
+
+Connections
+J6   Pin 1 = +24 V, pin 2 = return. Use a keyed, correctly crimped two-circuit Mini-Fit Jr mate and a regulated, current-limited 24 V DC, 6 A external EU adapter. Verify cable polarity at the plug. Check plug heating and start-up inrush on the chosen adapter.
+J1–J5   Pin 1 = speaker +, pin 2 = speaker –. Each output is BTL. Use a differential measurement input across a load. An earth-referenced scope ground clip on a speaker terminal can short a switching output.
+J7   Pins 1–4 = left RCA signal, return, right RCA signal, return. Use short shielded leads to insulated panel jacks.
+J8   Pins 1–7 = ground, encoder A, encoder B, encoder push, 3.3 V, SDA, SCL. Encoder contacts close to ground. Use MCU input pull-ups. Use a 3.3 V I2C display. Keep the front-panel cable short and check bus rise time.
+J9   Pins 1–2 = subwoofer RCA signal, return. K1 grounds the signal while de-energized.
+U5   Optical stereo PCM input. Select PCM at the source.
+
+Power-up and firmware
+A working firmware image is a separate deliverable. At power-up hold AMP_EN low, AMP_MUTE high, SUB_ON low and the codec in reset. Configure power, clocks and the codec before enabling playback. Bring up the stages with a current-limited supply, no speakers and appropriately rated dummy loads. Grounded evaluation equipment must use differential inputs at the five speaker outputs.
+A1 clock outputs use pins 23 (MCLK), 21 (BCLK) and 20 (frame). Pin 7 transmits DAC data and pin 8 receives ADC data. Configure single-rate 48 kHz, eight 32-clock slots, 24-bit data, and matching frame timing. Start with MCLK 24.576 MHz and BCLK 12.288 MHz. Check actual frequency and framing on the board. Set U4 to two-wire control at 7-bit address 0x44, single-ended ADC input, ADC1/2 enabled, other ADC channels powered down, and DAC1–6 in slot order. D15 receives S/PDIF. The optical stream needs clock-domain conversion for 44.1 and 48 kHz sources, and muted behaviour on unlock. D0 enables the power stages, D1 controls mute, D2/3/4 read the three active-low fault flags, D5 controls K1 and D6 resets the codec.
+Default firmware intent is a mono mix 0.5L + 0.5R. Apply a speaker high-pass and sub low-pass at 120 Hz initially, individual trims, a master limiter and a gain ramp. DAC1–5 feed the five bridge channels; DAC6 feeds the buffered mono sub output. Validate routing one output at a time first. The 20 dB bridge gain and input pad give a starting gain budget. The hardware PLIMIT dividers provide a separate ceiling. Determine limiter coefficients and maximum level from measured differential load voltage and clipping. Verify muted startup, reset, firmware failure, source change and loss of optical lock.
+
+Prototype acceptance
+The design target is five simultaneous 20 W channels into independent 4 ohm loads for ten seconds after warm-up, at 1 kHz and no more than 1% THD+N per channel. This is 8.94 Vrms per load. Record the five measured voltages, THD+N, supply droop and faults. Run the representative closed-enclosure thermal test and record temperatures at bridges, inductors, adapter plug and enclosure. Verify crossover, trims, silence and the subwoofer mute relay. Use the installed speaker runs or representative cable lengths for emissions and immunity testing. The bare board has no established EU conformity status. The finished enclosure, adapter, cables and firmware form the test configuration.
+
+Part and layout references
+TI TPA3116D2 and DAD package https://www.ti.com/lit/ds/symlink/tpa3116d2.pdf
+TI PCM3168A and PAP package https://www.ti.com/lit/ds/symlink/pcm3168a.pdf
+Teensy 4.0 pin map and power separation https://www.pjrc.com/store/teensy40.html
+Toshiba horizontal optical receiver https://toshiba.semicon-storage.com/info/TORX1350A%28F%29_datasheet_en_20200312.pdf?did=35629&prodName=TORX1350A%28F%29
+Eaton fuse https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-3216ff-surface-mount-fuse-data-sheet.pdf
+Bourns output chokes https://bourns.com/docs/Product-Datasheets/SRP1245A.pdf
+Omron sub mute relay https://components.omron.com/eu-en/system/files/2023-01/datasheet_pdf/K048-E1.pdf

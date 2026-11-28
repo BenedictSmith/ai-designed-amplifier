@@ -1,0 +1,80 @@
+# How this design came about
+
+The owner wanted a one-off five-channel amplifier for a set of ceiling speakers and is not an electrical engineer. He
+set only the top-level goals (five passive speakers plus a powered subwoofer, one enclosure, lowest practical cost, an
+EU standards objective). Every engineering decision after that was made by AI models: the power rating, the parts, the
+schematic, the board, the firmware and the acceptance tests. This is what happened, in order.
+
+## 1. A naive first attempt (Rev A and Rev B)
+
+An OpenAI Codex model (Astra) produced the first design in one go: a schematic study (Rev A, kept in `hardware/` for
+history) and then a complete 4-layer board (`hardware/rev-b/`) with Gerbers, a BOM and assembly files. It looked
+finished: KiCad DRC reported **0 errors and 0 unconnected pads**, and 650 of 650 netlist connections matched.
+
+## 2. Checked and fixed by a second model (Rev B review, Rev C)
+
+A Google Gemini model (Neon) reviewed Rev B against the datasheets and the brief (`docs/REVIEW-REV-B.md`). Its verdict:
+**do not fabricate.** Six critical issues, among them an obsolete and pin-ambiguous optical receiver, a connector and
+enclosure layout that could not be assembled, a cantilevered heat spreader, and no ESD or EMI protection on any external
+port; five high, five medium. A clean DRC had said nothing about any of them.
+
+Rev B was put on hold and redesigned as Rev C: new protection stack, new optical receiver, single-ended rear I/O,
+dedicated analogue supply, test pads, bench firmware, and later a 4-layer layout. Gemini's second review
+(`docs/REVIEW-REV-C.md`) called it a major step forward, approved it for bench bring-up, and listed five design items to
+resolve.
+
+## 3. Supervised refinement (Rev C review, Rev D)
+
+From here an Anthropic Claude model (Opus) acted as supervisor: it wrote the briefs, ran other models as workers, checked
+their work independently and decided what was accepted. It did not hand any judgement to the owner that he could not
+make.
+
+**Blind review with planted faults.** Three models from three labs (OpenAI Codex, Google Gemini, Anthropic Claude)
+reviewed Rev C with no history and no earlier reviews. Eleven faults were planted first to measure the reviewers.
+Together they found all eleven, plus four real serious faults that the earlier reviews had missed or only half-closed:
+an eFuse current limit below the full-power current, a power-limit setting that capped output below 20 W, a grounded
+power-good pin disabling the eFuse's burst-current allowance, and a USB back-feed path. Each reviewer alone found one
+to three of the four.
+
+**Fixes, checked by other models.** One model fixed the faults; two others recomputed every number. They found six
+major problems in the fixes, one introduced by the fix itself (an over-voltage setting that could leave the board
+latched off). Later rounds caught firmware reading a fault on the wrong pin and an identify tone that would have played
+at full power. See `docs/FIX-PASS.md`.
+
+**Layout.** The board was brought in line with the fixed schematic. The first draft ran two signal tracks through the
+inner 24 V plane; DRC passed and the agent's notes said the plane was untouched. That was caught and rerouted.
+
+**Rev D.** The fixed design became Rev D (`hardware/rev-d/`); Rev C is kept exactly as reviewed.
+
+## 4. Turning reviews into checks (eecheck)
+
+Most of the faults that mattered were found by a reviewer reading carefully, not by any tool: ERC, DRC and the firmware
+tests passed throughout. So during this work we built **eecheck**, a set of deterministic checks for KiCad designs and
+the firmware that drives them, to turn those judgements into checks that give the same answer every time:
+
+- self-consistency: firmware pins, boot states and bus addresses against the schematic, part numbers against labels,
+  schematic notes against part values;
+- manufacturing: plane integrity, ground-pour islands, fabrication class, part ratings against rail voltages;
+- worst-case arithmetic: every threshold (rising and falling), divider (with its load), regulator and gain chain at
+  its tolerance corners, against every limit that applies;
+- simulation: the analogue chains in ngspice and the firmware crossover filters;
+- layout physics: copper current along whole current paths, decoupling distance, rough thermal estimates;
+- process: a guard against commits that loosen the rules that judge them.
+
+Each check was tested against a corpus of known faults from this project, including cases kept hidden from the model
+building it and run blind afterwards: 5 of 7 caught in the first batch, 4 of 5 in the second, 5 of 5 in the third.
+
+On Rev D it then found what three reviewers had not: the 24 V input path carrying 5.24 A on tracks rated for about
+3.2 A, and a floating ground-pour island. Both were fixed with the checks inside the loop; the copper fix took two
+commits and one review, where earlier layout work had taken four.
+
+## 5. What this shows, and what it does not
+
+- A clean DRC meant little at every stage: Rev B, the first Rev D layout draft and the input copper all passed it.
+- Different model families find different faults; no single reviewer was enough, and the overlap between them was the
+  best guide to when to stop reviewing.
+- Fixes need their own checks. The fix rounds introduced new faults more than once.
+- Turning a reviewer's finding into a check that runs every time was worth more than another review round.
+
+It does not show that the amplifier works. No board has been built, measured, heat-tested or EMC-tested, the
+requirements were written by the models, and no qualified engineer has signed it off. That is why it is published.

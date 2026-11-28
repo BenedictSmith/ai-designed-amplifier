@@ -1,0 +1,1 @@
+FABRICATION HOLD — 26 November 2026. Rev B is archived for design review. Do not order or assemble this revision. See PCB-REVIEW.md and DEVELOPMENT-PLAN.md in the project root.

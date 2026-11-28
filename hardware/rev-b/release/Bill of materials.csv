@@ -1,0 +1,58 @@
+References,Quantity,Value / component,Manufacturer,Manufacturer part number,KiCad footprint,Assembly notes,Action
+A1,1,Teensy 4.0,PJRC,Teensy 4.0,Amp:Teensy40,"Bare board and two 1x14 male 2.54 mm headers, or factory-pinned equivalent. Isolate VUSB from VIN before assembly.",Fit
+C1 C2 C3 C4 C5 C6 C7 C8 C9 C10,10,680n 50V X7R,Assembler selection,,Capacitor_SMD:C_1206_3216Metric,"X7R, voltage as marked or greater, ±10% or better. Check DC-bias curve at operating voltage.",Fit
+C101 C102 C103 C104 C115 C116 C201 C202 C203 C204 C215 C216 C301 C302 C303 C304 C315 C316,18,1u 16V,Assembler selection,,Capacitor_SMD:C_0603_1608Metric,"X7R, voltage as marked or greater, ±10% or better. Check DC-bias curve at operating voltage.",Fit
+C105 C106 C107 C108 C205 C206 C207 C208 C305 C306 C307 C308,12,220n 25V,Assembler selection,,Capacitor_SMD:C_0603_1608Metric,"X7R, voltage as marked or greater, ±10% or better. Check DC-bias curve at operating voltage.",Fit
+C109 C110 C111 C112 C209 C210 C211 C212 C309 C310 C311 C312,12,330p C0G,Assembler selection,,Capacitor_SMD:C_0603_1608Metric,"C0G/NP0, 50 V minimum, ±5%.",Fit
+C113 C114 C213 C214 C313 C314,6,1u 10V,Assembler selection,,Capacitor_SMD:C_0603_1608Metric,"X7R, voltage as marked or greater, ±10% or better. Check DC-bias curve at operating voltage.",Fit
+C117 C120 C217 C220 C317 C320,6,100u 50V low ESR,Panasonic,EEEFK1H101P,Capacitor_SMD:C_Elec_8x10.2,"100 uF 50 V low-impedance, 8 x 10.2 mm. Observe polarity.",Fit
+C118 C121 C218 C221 C318 C321,6,100n 50V,Assembler selection,,Capacitor_SMD:C_0603_1608Metric,"X7R, voltage as marked or greater, ±10% or better. Check DC-bias curve at operating voltage.",Fit
+C119 C122 C219 C222 C319 C322,6,1n 50V C0G,Assembler selection,,Capacitor_SMD:C_0603_1608Metric,"C0G/NP0, 50 V minimum, ±5%.",Fit
+C401 C402 C403 C404 C405 C406 C501 C502,8,100n 16V,Assembler selection,,Capacitor_SMD:C_0603_1608Metric,"X7R, voltage as marked or greater, ±10% or better. Check DC-bias curve at operating voltage.",Fit
+C407 C408 C409 C410 C411 C412 C602 C610,8,10u 16V,Assembler selection,,Capacitor_SMD:C_0805_2012Metric,"X7R, voltage as marked or greater, ±10% or better. Check DC-bias curve at operating voltage.",Fit
+C413 C415,2,2.2u 16V,Assembler selection,,Capacitor_SMD:C_0805_2012Metric,"X7R, voltage as marked or greater, ±10% or better. Check DC-bias curve at operating voltage.",Fit
+C414 C416 C612 C613,4,220p C0G,Assembler selection,,Capacitor_SMD:C_0603_1608Metric,"C0G/NP0, 50 V minimum, ±5%.",Fit
+C421 C422 C423 C424 C425,5,680p C0G,Assembler selection,,Capacitor_SMD:C_0603_1608Metric,"C0G/NP0, 50 V minimum, ±5%.",Fit
+C503,1,10u 10V,Assembler selection,,Capacitor_SMD:C_0805_2012Metric,"X7R, voltage as marked or greater, ±10% or better. Check DC-bias curve at operating voltage.",Fit
+C601,1,10u 50V,Assembler selection,,Capacitor_SMD:C_1206_3216Metric,"X7R, voltage as marked or greater, ±10% or better. Check DC-bias curve at operating voltage.",Fit
+C603,1,22u 10V,Assembler selection,,Capacitor_SMD:C_1206_3216Metric,"X7R, voltage as marked or greater, ±10% or better. Check DC-bias curve at operating voltage.",Fit
+C604,1,330n 50V,Assembler selection,,Capacitor_SMD:C_0603_1608Metric,"X7R, voltage as marked or greater, ±10% or better. Check DC-bias curve at operating voltage.",Fit
+C605 C611,2,100n 25V,Assembler selection,,Capacitor_SMD:C_0603_1608Metric,"X7R, voltage as marked or greater, ±10% or better. Check DC-bias curve at operating voltage.",Fit
+C614,1,10u 16V,Assembler selection,,Capacitor_SMD:C_1206_3216Metric,"X7R, voltage as marked or greater, ±10% or better. Check DC-bias curve at operating voltage.",Fit
+D1,1,BZT52C12,Diodes Incorporated,BZT52C12-7-F,Diode_SMD:D_SOD-123,"12 V gate clamp, SOD-123.",Fit
+D2,1,1N4148W,Diodes Incorporated,1N4148W-7-F,Diode_SMD:D_SOD-123,"SOD-123, relay flyback.",Fit
+F1,1,7A 32V 3216FF7-R,Eaton,3216FF7-R,Fuse:Fuse_1206_3216Metric,"7 A 32 V fast acting, 1206. Check inrush and temperature with specified adapter.",Fit
+FB1,1,BLM21PG221SN1,Murata,BLM21PG221SN1D,Inductor_SMD:L_0805_2012Metric,"0805 ferrite bead, 220 ohms at 100 MHz.",Fit
+H1 H2 H3 H4 H5 H6,6,M2.5 spreader,Mechanical,,MountingHole:MountingHole_2.7mm_M2.5,Unplated mounting hole. Hardware listed in build notes.,Hardware
+H7 H8 H9 H10,4,M3 chassis,Mechanical,,MountingHole:MountingHole_3.2mm_M3,Unplated mounting hole. Hardware listed in build notes.,Hardware
+J1 J2 J3 J4 J5,5,"Speaker output, 2 pole",Phoenix Contact,1715721,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","MKDS 1,5/ 2-5,08. Screw access from above, wire entry at right board edge.",Fit
+J6,1,24V DC INPUT,Molex,39-29-1028,Connector_Molex:Molex_Mini-Fit_Jr_5569-02A1_2x01_P4.20mm_Horizontal,"5569-02A1 dual-row, two-circuit right-angle flange header. Match keyed cable and confirm its polarity.",Fit
+J7,1,RCA L / R,JST,B4B-XH-A(LF)(SN),Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,"XH, vertical, 2.50 mm pitch.",Fit
+J8,1,Encoder + display,JST,B7B-XH-A(LF)(SN),Connector_JST:JST_XH_B7B-XH-A_1x07_P2.50mm_Vertical,"XH, vertical, 2.50 mm pitch.",Fit
+J9,1,SUB OUT,JST,B2B-XH-A(LF)(SN),Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,"XH, vertical, 2.50 mm pitch.",Fit
+K1,1,G5V-1-DC5,Omron,G5V-1-DC5,Relay_THT:Relay_SPDT_Omron_G5V-1,5 V single-pole changeover relay.,Fit
+L1 L2 L3 L4 L5 L6 L7 L8 L9 L10,10,10uH SRP1245A-100M,Bourns,SRP1245A-100M,Inductor_SMD:L_Bourns_SRP1245A,Shielded 10 uH. Use same model across channels.,Fit
+L11,1,47uH,Assembler selection,,Inductor_SMD:L_1210_3225Metric,"47 uH, 1210, rated at least 50 mA, DCR at most 4 ohms. Verify U5 pin 3 stays within 4.75–5.25 V.",Fit
+Q1,1,AOD4185,Alpha & Omega Semiconductor,AOD4185,Package_TO_SOT_SMD:TO-252-2,"P-channel reverse-input protection, DPAK, tab is drain.",Fit
+Q2,1,MMBT3904,onsemi,MMBT3904LT1G,Package_TO_SOT_SMD:SOT-23,SOT-23 NPN.,Fit
+R101 R102 R103 R104 R201 R202 R203 R204 R301 R302 R303 R304,12,10R,Assembler selection,,Resistor_SMD:R_0805_2012Metric,"Thick film, ±1%, 100 ppm/K or better. 0805, at least 0.125 W.",Fit
+R105 R106 R205 R206 R305 R306,6,1k,Assembler selection,,Resistor_SMD:R_0603_1608Metric,"Thick film, ±1%, 100 ppm/K or better. 0603, at least 0.10 W.",Fit
+R107 R108 R207 R208 R307 R308 R401 R402 R403 R404 R507 R610 R611,13,10k,Assembler selection,,Resistor_SMD:R_0603_1608Metric,"Thick film, ±1%, 100 ppm/K or better. 0603, at least 0.10 W.",Fit
+R109 R111 R112 R209 R211 R212 R309 R311 R312 R617,10,100k,Assembler selection,,Resistor_SMD:R_0603_1608Metric,"Thick film, ±1%, 100 ppm/K or better. 0603, at least 0.10 W.",Fit
+R110 R423 R424 R426 R427 R429 R430 R432 R433 R435 R436,11,5k6,Assembler selection,,Resistor_SMD:R_0603_1608Metric,"Thick film, ±1%, 100 ppm/K or better. 0603, at least 0.10 W.",Fit
+R210 R213 R310 R313,4,51k,Assembler selection,,Resistor_SMD:R_0603_1608Metric,"Thick film, ±1%, 100 ppm/K or better. 0603, at least 0.10 W.",Fit
+R425 R428 R431 R434 R437,5,7k5,Assembler selection,,Resistor_SMD:R_0603_1608Metric,"Thick film, ±1%, 100 ppm/K or better. 0603, at least 0.10 W.",Fit
+R501 R502 R503 R504,4,33R,Assembler selection,,Resistor_SMD:R_0603_1608Metric,"Thick film, ±1%, 100 ppm/K or better. 0603, at least 0.10 W.",Fit
+R505 R506,2,4k7,Assembler selection,,Resistor_SMD:R_0603_1608Metric,"Thick film, ±1%, 100 ppm/K or better. 0603, at least 0.10 W.",Fit
+R601 R619,2,47k,Assembler selection,,Resistor_SMD:R_0603_1608Metric,"Thick film, ±1%, 100 ppm/K or better. 0603, at least 0.10 W.",Fit
+R612 R614,2,20k 0.1%,Assembler selection,,Resistor_SMD:R_0603_1608Metric,"Thin film, ±0.1%, 25 ppm/K or better. 0603, at least 0.10 W.",Fit
+R613 R615,2,14k 0.1%,Assembler selection,,Resistor_SMD:R_0603_1608Metric,"Thin film, ±0.1%, 25 ppm/K or better. 0603, at least 0.10 W.",Fit
+R616,1,100R,Assembler selection,,Resistor_SMD:R_0603_1608Metric,"Thick film, ±1%, 100 ppm/K or better. 0603, at least 0.10 W.",Fit
+R618,1,680R,Assembler selection,,Resistor_SMD:R_0603_1608Metric,"Thick film, ±1%, 100 ppm/K or better. 0603, at least 0.10 W.",Fit
+U1 U2 U3,3,TPA3116D2DAD,Texas Instruments,TPA3116D2DADR,Package_SO:TSSOP-32_6.1x11mm_P0.65mm,DAD top-side exposed pad. Fit heat spreader.,Fit
+U4,1,PCM3168APAP,Texas Instruments,PCM3168APAP,Amp:PCM3168A_PAP64,PAP 64-pin package with soldered ground pad.,Fit
+U5,1,TORX1350A(F),Toshiba,TORX1350A(F),Amp:TORX1350AF,Horizontal optical receiver. Solder both fixing legs.,Fit
+U6,1,SN74LVC1G17DBV,Texas Instruments,SN74LVC1G17DBVR,Package_TO_SOT_SMD:SOT-23-5,"5 V tolerant input, powered at 3.3 V.",Fit
+U7,1,TSR 1-2450,TRACO Power,TSR 1-2450,Converter_DCDC:Converter_DCDC_TRACO_TSR-1_THT,"1 A regulated 5 V switching converter, 3-pin SIP.",Fit
+U8,1,L7812CDT,STMicroelectronics,L7812CDT-TR,Package_TO_SOT_SMD:TO-252-2,"12 V regulator, DPAK.",Fit
+U9,1,TLV9352ID,Texas Instruments,TLV9352IDR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,"SOIC-8, operates from 12 V.",Fit

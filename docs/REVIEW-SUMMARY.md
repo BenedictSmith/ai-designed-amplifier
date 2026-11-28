@@ -46,7 +46,15 @@ The 20 W target is now stated at the nominal 24 V input, not at a sagging 22 V.
 
 KiCad 10 DRC on Rev D: 0 violations, 0 unconnected items, 0 schematic/board parity issues.
 
-## 4. Still open
+## 4. Deterministic checks (eecheck)
+
+During this work we built eecheck, a set of deterministic checks for KiCad designs and their firmware (see
+`JOURNEY.md` section 4). Each check was tested blind against faults hidden from the model building it (5/7, 4/5 and
+5/5 in three batches). On Rev D it found the undersized 24 V input copper and the floating ground island above, and
+confirmed both fixes. It also showed the power-good falling threshold clears the eFuse's own under-voltage threshold by
+only 0.17 V, so R628/R629 should not be substituted with looser-tolerance parts. eecheck itself is not published here.
+
+## 5. Still open
 
 - No board has been built: no bring-up, no measurements, no debugging.
 - Thermal: three amplifier chips in a closed aluminium case, at full power; only estimated.

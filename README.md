@@ -16,7 +16,9 @@ behaviour, EMC or safety, and no qualified engineer has signed it off. Please do
 |---|---|
 | `hardware/rev-d/` | Current design: KiCad 10 schematic (12 sheets), 4-layer board, BOM, notes |
 | `hardware/rev-c/` | The earlier revision, exactly as it was when three AI reviewers reviewed it blind |
+| `hardware/rev-b/` | The first complete board (on fabrication hold), kept for the story |
 | `firmware/` | Teensy 4.0 bench firmware (line level only; it never enables the power stages) with host tests |
+| `docs/JOURNEY.md` | How it got here: a naive first attempt, review and redesign by a second model, then supervised refinement |
 | `docs/REVIEW-SUMMARY.md` | What was reviewed, what was found, what was fixed, what is still open |
 | `docs/FIX-PASS.md` | Every fix from Rev C to Rev D, with the arithmetic and datasheet references |
 | `hardware/rev-d/LAYOUT-UPDATE.md` | Every layout change for Rev D, with before/after plots |
@@ -31,9 +33,10 @@ the GitHub URL of `hardware/rev-d/amplifier.kicad_pcb` or `amplifier.kicad_sch`.
   reviewer finds things. Together they found all 11 and four real serious faults; each alone found only one to three
   of the four.
 - Fixes by one model, re-checked by two others. The checks found new faults introduced by the fixes themselves.
-- KiCad ERC and DRC (with schematic/board parity) after every change, plus worst-case calculations, ratings,
-  copper-current and plane-integrity checks written for this project. These found problems that ERC and DRC pass:
-  details in `docs/REVIEW-SUMMARY.md`.
+- KiCad ERC and DRC (with schematic/board parity) after every change, plus **eecheck**, a set of deterministic
+  design checks we built during this work (worst-case thresholds and gain chains, ratings, firmware pins, plane
+  integrity, copper current along whole paths, and more), each tested blind against faults it had not seen. It found
+  problems that ERC, DRC and three reviewers had passed: details in `docs/JOURNEY.md` and `docs/REVIEW-SUMMARY.md`.
 
 None of that replaces a board on a bench or an engineer's judgement.
 
@@ -44,4 +47,6 @@ reason it will not pass EMC, a part you would not use. Saying which file and ref
 
 ## Licence
 
-To be decided before the first public push.
+Hardware (`hardware/`): CERN Open Hardware Licence v2, strongly reciprocal (CERN-OHL-S-2.0), see `LICENSE-HARDWARE`.
+Firmware (`firmware/`): MIT, see `LICENSE-FIRMWARE`. Third-party 3D models keep their own licences (see each file's
+header).

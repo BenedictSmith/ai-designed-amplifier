@@ -1,0 +1,13 @@
+FABRICATION HOLD — 26 November 2026. Rev B is archived for design review. Do not order or assemble this revision. See PCB-REVIEW.md and DEVELOPMENT-PLAN.md in the project root.
+
+Revision B   |   CAD verification
+Board outline 178 x 152 mm, 4 copper layers.
+232 footprints including ten mechanical holes. All reference designs, values, footprint IDs and hierarchical schematic IDs match the exported KiCad schematic netlist.
+All 650 schematic pin-to-net assignments agree with the native board. Checked 658 numbered physical pads including repeated copper lands for a single pin.
+6291 copper segments and 350 through vias. Minimum routed track width 0.18 mm. Minimum via outer/drill 0.60/0.30 mm.
+Global fabrication minima are 0.18 mm width, 0.18 mm clearance, 0.60 mm via diameter and 0.30 mm through drill. Netclass clearance is 0.19 mm.
+The ten filter paths were checked for correct bridge leg, series choke, shunt capacitance and terminal polarity. Speaker runs are 1.15 mm wide, with 0.75 mm copper joining the paired vias at five layer changes.
+Inner layer 1 contains the PGND plane and zero routed signal segments. Inner layer 2 carries the 24 V pour and signal traces. Both zones were refilled before plotting.
+Every footprint reference appears exactly once in the bill of materials. Holes are marked as hardware. The position CSV includes both board faces.
+KiCad board DRC and connectivity reports are in KiCad DRC.txt. Digital firmware, assembled performance, enclosure heat transfer and EU conformity remain to be validated.
+Fabrication archive verified against the Gerber job for revision B. Includes 11 plotted layers, a Gerber job and two Excellon drill files (417 plated hits and 12 unplated hits). All 222 fitted BOM references match the exported assembly positions.
