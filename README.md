@@ -24,9 +24,15 @@ behaviour, EMC or safety, and no qualified engineer has signed it off. Please do
 | `docs/FIX-PASS.md` | Every fix from Rev C to Rev D, with the arithmetic and datasheet references |
 | `hardware/rev-d/LAYOUT-UPDATE.md` | Every layout change for Rev D, with before/after plots |
 
-To look at the board without installing anything, open the KiCad files in KiCanvas (https://kicanvas.org) by pasting
-the GitHub URL of `hardware/rev-d/amplifier.kicad_pcb` or `amplifier.kicad_sch`. With KiCad 10, open
-`hardware/rev-d/amplifier.kicad_pro`.
+To look without installing anything:
+
+- Schematic in the browser (KiCanvas):
+  https://kicanvas.org/?github=https://github.com/BenedictSmith/ai-designed-amplifier/blob/main/hardware/rev-d/amplifier.kicad_sch
+- Schematic as a PDF: `hardware/rev-d/Rev D schematic.pdf`
+- Board, one PDF per layer (top, two inner planes, bottom, silkscreens): `hardware/rev-d/board-layers/`.
+  The board file is in KiCad 10 format, which browser viewers may not read yet.
+
+With KiCad 10, open `hardware/rev-d/amplifier.kicad_pro`.
 
 ## How it was checked, in short
 
