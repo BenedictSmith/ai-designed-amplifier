@@ -17,6 +17,7 @@ behaviour, EMC or safety, and no qualified engineer has signed it off. Please do
 | `hardware/rev-d/` | Current design: KiCad 10 schematic (12 sheets), 4-layer board, BOM, notes |
 | `hardware/rev-c/` | The earlier revision, exactly as it was when three AI reviewers reviewed it blind |
 | `hardware/rev-b/` | The first complete board (on fabrication hold), kept for the story |
+| `hardware/rev-a/` | The first schematic study |
 | `firmware/` | Teensy 4.0 bench firmware (line level only; it never enables the power stages) with host tests |
 | `docs/JOURNEY.md` | How it got here: a naive first attempt, review and redesign by a second model, then supervised refinement |
 | `docs/REVIEW-SUMMARY.md` | What was reviewed, what was found, what was fixed, what is still open |

@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "AmpProject")(type "KiCad")(uri "${KIPRJMOD}/Amplifier.kicad_sym")(options "")(descr "Amplifier power stage"))
+)

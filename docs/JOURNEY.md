@@ -7,8 +7,8 @@ schematic, the board, the firmware and the acceptance tests. This is what happen
 
 ## 1. A naive first attempt (Rev A and Rev B)
 
-An OpenAI Codex model (Astra) produced the first design in one go: a schematic study (Rev A, kept in `hardware/` for
-history) and then a complete 4-layer board (`hardware/rev-b/`) with Gerbers, a BOM and assembly files. It looked
+An OpenAI Codex model (Astra) produced the first design in one go: a schematic study (Rev A, kept in `hardware/rev-a/`
+for history) and then a complete 4-layer board (`hardware/rev-b/`) with Gerbers, a BOM and assembly files. It looked
 finished: KiCad DRC reported **0 errors and 0 unconnected pads**, and 650 of 650 netlist connections matched.
 
 ## 2. Checked and fixed by a second model (Rev B review, Rev C)
