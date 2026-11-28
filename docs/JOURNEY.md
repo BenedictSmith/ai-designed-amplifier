@@ -7,13 +7,13 @@ schematic, the board, the firmware and the acceptance tests. This is what happen
 
 ## 1. A naive first attempt (Rev A and Rev B)
 
-An OpenAI Codex model (Astra) produced the first design in one go: a schematic study (Rev A, kept in `hardware/rev-a/`
+OpenAI Codex (Astra 6.2, extra-high reasoning effort) produced the first design in one go: a schematic study (Rev A, kept in `hardware/rev-a/`
 for history) and then a complete 4-layer board (`hardware/rev-b/`) with Gerbers, a BOM and assembly files. It looked
 finished: KiCad DRC reported **0 errors and 0 unconnected pads**, and 650 of 650 netlist connections matched.
 
 ## 2. Checked and fixed by a second model (Rev B review, Rev C)
 
-A Google Gemini model (Neon) reviewed Rev B against the datasheets and the brief (`docs/REVIEW-REV-B.md`). Its verdict:
+Google Gemini (Neon, high effort) reviewed Rev B against the datasheets and the brief (`docs/REVIEW-REV-B.md`). Its verdict:
 **do not fabricate.** Six critical issues, among them an obsolete and pin-ambiguous optical receiver, a connector and
 enclosure layout that could not be assembled, a cantilevered heat spreader, and no ESD or EMI protection on any external
 port; five high, five medium. A clean DRC had said nothing about any of them.
@@ -25,7 +25,7 @@ resolve.
 
 ## 3. Supervised refinement (Rev C review, Rev D)
 
-From here an Anthropic Claude model (Opus) acted as supervisor: it wrote the briefs, ran other models as workers, checked
+From here Anthropic Claude (Opus 5.5, high effort) acted as supervisor: it wrote the briefs, ran other models as workers, checked
 their work independently and decided what was accepted. It did not hand any judgement to the owner that he could not
 make.
 
@@ -43,6 +43,21 @@ at full power. See `docs/FIX-PASS.md`.
 
 **Layout.** The board was brought in line with the fixed schematic. The first draft ran two signal tracks through the
 inner 24 V plane; DRC passed and the agent's notes said the plane was untouched. That was caught and rerouted.
+
+Who did what in this phase (Claude Opus 5.5 supervising throughout):
+
+| Step | Done by | Checked by |
+|---|---|---|
+| Blind review of Rev C (11 planted faults) | Codex (Sol), Gemini (4 Carbon), Claude (Sonnet 5.5), independently | Supervisor, against the datasheets |
+| Fix pass, Rev C to Rev D schematic and firmware | Codex (Sol) | Claude (Sonnet 5.5) and Gemini (4 Carbon), then Claude (Sonnet 5.5) again |
+| Layout update | Codex (Sol) | Supervisor (board diff, rendered layers) and the plane check |
+| eecheck, first two phases | Claude (Sonnet 5.5) | Supervisor, with hidden fault cases |
+| eecheck, playbook and later phases | Codex (Sol) | Supervisor, with hidden fault cases |
+| 24 V input copper fix | Claude (Sonnet 5.5) | Supervisor and eecheck |
+| Ground-island fix | Codex (Sol) | Supervisor and eecheck |
+
+The model versions in sections 1 and 2 are from the owner's notes; the Rev B review document itself refers to the first
+model as "Codex 5.1".
 
 **Rev D.** The fixed design became Rev D (`hardware/rev-d/`); Rev C is kept exactly as reviewed.
 
