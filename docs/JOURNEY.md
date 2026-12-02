@@ -93,3 +93,7 @@ commits and one review, where earlier layout work had taken four.
 
 It does not show that the amplifier works. No board has been built, measured, heat-tested or EMC-tested, the
 requirements were written by the models, and no qualified engineer has signed it off. That is why it is published.
+
+## 6. From checks to use conditions (29 November–2 December)
+
+An assumption check reopened the top-pad heat path, power target, supply margin and firmware build. A single-source thermal check exposed conflicting TIM thicknesses and stale model inputs. Two independent models then asked how the unit could pass the written thermal checks yet fail in use; eight consequential gaps led to a bench-requirements rewrite. Thirteen model engineering decisions received a cross-family challenge; eight changed, with original and revised reasoning retained in `hardware/rev-d/DECISIONS.md`. The firmware now builds and its signal-level HEX was rebuilt, without a recorded hardware run. The speakers were identified as Canton Movie 130/135, with informal home readings of about 5.4 Vrms demand and 4.6–7.5 Ω. The owner retained 5 × 20 W for music peaks; physical qualification remains open.

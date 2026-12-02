@@ -19,6 +19,7 @@ behaviour, EMC or safety, and no qualified engineer has signed it off. Please do
 | `hardware/rev-b/` | The first complete board (on fabrication hold), kept for the story |
 | `hardware/rev-a/` | The first schematic study |
 | `firmware/` | Teensy 4.0 bench firmware (line level only; it never enables the power stages) with host tests |
+| `docs/DEVELOPMENT-PLAN.md` | Public goals, identified speaker set and owner’s music-peak rating |
 | `docs/JOURNEY.md` | How it got here: a naive first attempt, review and redesign by a second model, then supervised refinement |
 | `docs/REVIEW-SUMMARY.md` | What was reviewed, what was found, what was fixed, what is still open |
 | `docs/FIX-PASS.md` | Every fix from Rev C to Rev D, with the arithmetic and datasheet references |
@@ -45,11 +46,13 @@ With KiCad 10, open `hardware/rev-d/amplifier.kicad_pro`.
   integrity, copper current along whole paths, and more), each tested blind against faults it had not seen. It found
   problems that ERC, DRC and three reviewers had passed: details in `docs/JOURNEY.md` and `docs/REVIEW-SUMMARY.md`.
 
+Since 28 November, an assumption check, a single-source thermal check and an independent “passes the checks, fails in use” challenge exposed gaps in the thermal model and bench plan. The bench requirements were rewritten; model engineering decisions were then challenged across model families, changing 8 of 13. The Teensy firmware now builds, but has not run on hardware. The installed speakers were identified as Canton Movie 130/135; informal home readings were about 5.4 Vrms demand and 4.6–7.5 Ω. The owner kept a 5 × 20 W music-peak rating. See [review summary](docs/REVIEW-SUMMARY.md) and [current decisions](hardware/rev-d/DECISIONS.md).
+
 None of that replaces a board on a bench or an engineer's judgement.
 
 ## Comments
 
-Please open an issue for anything you find, however small: a wrong value, a layout habit you would not accept, a
+Please critique the engineering choices in `hardware/rev-d/DECISIONS.md` in particular. Open an issue for anything you find, however small: a wrong value, a layout habit you would not accept, a
 reason it will not pass EMC, a part you would not use. Saying which file and reference designator helps.
 
 ## Licence

@@ -1,6 +1,6 @@
 # Rev D bench requirements: heat path, 5 × 20 W target, firmware
 
-Draft, revised after dc2 challenge on 2 December 2026. Historic dc1 predictions are retained in DECISIONS.md; the gates below are current. These are drawn from the decisions and remaining open items A1, A2 and A4 in [REVIEW-STATUS](REVIEW-STATUS.md#open-decisions-from-the-assumption-check-2026-11-29) and the eecheck thermal model (inputs `the private thermal-model inputs`, results `the private thermal-model results`). `eecheck check` compares the DERIVED heat-path numbers here with those results.
+Draft, revised after dc2 challenge on 2 December 2026. Historic dc1 predictions are retained in DECISIONS.md; the gates below are current. These are drawn from the decisions and remaining open items A1, A2 and A4 in [REVIEW-STATUS](REVIEW-STATUS.md#open-decisions-from-the-assumption-check-2026-11-29) and the eecheck thermal model (inputs private thermal-model inputs, results private thermal-model results). `eecheck check` compares the DERIVED heat-path numbers here with those results.
 
 Each threshold is fixed here, in a commit, **before** anything is measured, so the result decides instead of being explained afterwards. Each item carries labels:
 
