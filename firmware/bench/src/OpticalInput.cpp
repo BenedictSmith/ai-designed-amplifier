@@ -38,9 +38,15 @@ namespace {
 	const int32_t bufferLength=8*AUDIO_BLOCK_SAMPLES;
 	const uint16_t noSamplerPerIsr=SPDIF_RX_BUFFER_LENGTH/4;
 	const float toFloatAudio= (float)(1./pow(2., 23.));
+	// The Teensy 4 core does not declare the CMSIS __get_PRIMASK() helper.
+	inline uint32_t readPrimask() {
+		uint32_t value;
+		__asm__ volatile ("mrs %0, primask" : "=r"(value));
+		return value;
+	}
 	struct ScopedIrqMask {
 		uint32_t primask;
-		ScopedIrqMask() : primask(__get_PRIMASK()) { __disable_irq(); }
+		ScopedIrqMask() : primask(readPrimask()) { __disable_irq(); }
 		~ScopedIrqMask() { if (!(primask & 1u)) __enable_irq(); }
 	};
 }
