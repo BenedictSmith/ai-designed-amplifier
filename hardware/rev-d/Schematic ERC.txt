@@ -1,22 +1,22 @@
-ERC report (2026-11-28T14:46:02, Encoding UTF8)
-Report includes: Errors, Warnings, Exclusions
+ERC report (2026-12-17T19:22:11, Encoding UTF8)
+Report includes: Errors, Warnings
 
 ***** Sheet /
 [lib_symbol_mismatch]: Symbol 'LED' doesn't match copy in library 'Device'
     ; warning
-    @(440.69 mm, 229.87 mm): Symbol D100 [LED]
+    @(105.41 mm, 213.36 mm): Symbol D5 [LED]
 [lib_symbol_mismatch]: Symbol 'LED' doesn't match copy in library 'Device'
     ; warning
-    @(440.69 mm, 229.87 mm): Symbol D300 [LED]
+    @(386.08 mm, 95.25 mm): Symbol D4 [LED]
 [lib_symbol_mismatch]: Symbol 'LED' doesn't match copy in library 'Device'
     ; warning
-    @(280.67 mm, 270.51 mm): Symbol D4 [LED]
+    @(109.22 mm, 82.55 mm): Symbol D100 [LED]
 [lib_symbol_mismatch]: Symbol 'LED' doesn't match copy in library 'Device'
     ; warning
-    @(317.50 mm, 270.51 mm): Symbol D5 [LED]
+    @(109.22 mm, 82.55 mm): Symbol D200 [LED]
 [lib_symbol_mismatch]: Symbol 'LED' doesn't match copy in library 'Device'
     ; warning
-    @(440.69 mm, 229.87 mm): Symbol D200 [LED]
+    @(109.22 mm, 82.55 mm): Symbol D300 [LED]
 
 ***** Sheet /Power stage 1/
 

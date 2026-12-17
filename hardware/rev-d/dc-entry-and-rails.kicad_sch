@@ -403,12 +403,179 @@
         (fill (type none))
       )
     )
-  ))
+  )
+(symbol "Jumper:Jumper_2_Open"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "JP"
+			(at 0 2.794 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Jumper_2_Open"
+			(at 0 -2.286 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Jumper, 2-pole, open"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "Jumper SPST"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Jumper_2_Open_0_0"
+			(circle
+				(center -2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Jumper_2_Open_0_1"
+			(arc
+				(start -1.524 1.27)
+				(mid 0 1.778)
+				(end 1.524 1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Jumper_2_Open_1_1"
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
 (text "DC entry and rails" (at 20.3200 20.3200 0) (effects (font (size 2.6 2.6)) (justify left bottom)) (uuid 50800a09-285c-5fc7-ba99-5ac1dd5a4260))
 (text "Reverse polarity / controlled inrush and overvoltage disconnect / quiet codec rail" (at 20.3200 27.9400 0) (effects (font (size 1.4 1.4)) (justify left bottom)) (uuid 259906f9-7ade-5e71-bea7-dbdad4a99993))
 (text "DC entry and reverse-polarity protection" (at 22.8600 48.2600 0) (effects (font (size 1.4 1.4)) (justify left bottom)) (uuid c1e8f3ca-814a-54d7-97b3-2ce1e6f04ba9))
 (text "eFuse, OVP, ILIM and PGOOD (TPS26631)" (at 179.0700 48.2600 0) (effects (font (size 1.4 1.4)) (justify left bottom)) (uuid dada5ee0-8edb-5cb0-9f5a-9bf1a052d098))
-(text "PV24 bulk and indicator" (at 345.4400 48.2600 0) (effects (font (size 1.4 1.4)) (justify left bottom)) (uuid 1b52efeb-cf55-5647-b71b-1b8d95036756))
+(text "PV24 after solder-down assembly link" (at 345.4400 48.2600 0) (effects (font (size 1.4 1.4)) (justify left bottom)) (uuid 1b52efeb-cf55-5647-b71b-1b8d95036756))
 (symbol (lib_id "Amp:24V_DC_INPUT") (at 46.9900 69.8500 0) (mirror y) (unit 1) (in_bom yes) (on_board yes) (uuid 6a9fb7ef-c6b8-55c3-9323-e92f7dd37e48)
 (property "Reference" "J6" (at 46.9900 62.2300 0) (effects (font (size 1.27 1.27))))
 (property "Value" "24V DC INPUT" (at 46.9900 64.7700 0) (effects (font (size 1.27 1.27))))
@@ -561,7 +728,21 @@
 (wire (pts (xy 327.6600 107.9500) (xy 327.6600 114.3000)) (stroke (width 0) (type default)) (uuid d392df20-0c32-5d3e-8384-4c72e002dac6))
 (wire (pts (xy 327.6600 114.3000) (xy 331.4700 114.3000)) (stroke (width 0) (type default)) (uuid 7982c1fc-40f9-5e3b-9a25-9e84a8dc7149))
 (global_label "PGND" (shape passive) (at 331.4700 114.3000 0) (effects (font (size 1 1)) (justify left)) (uuid 292f66ad-5603-5483-ae9f-410972e4dbc4))
-(wire (pts (xy 289.5600 66.0400) (xy 392.4300 66.0400)) (stroke (width 0) (type default)) (uuid d3de72b0-7d5c-57b5-9ad4-4d7d92129139))
+(wire (pts (xy 289.5600 66.0400) (xy 336.5500 66.0400)) (stroke (width 0) (type default)) (uuid d3de72b0-7d5c-57b5-9ad4-4d7d92129139))
+(wire (pts (xy 346.7100 66.0400) (xy 392.4300 66.0400)) (stroke (width 0) (type default)) (uuid 6d829428-f30f-48f5-9549-a90942a4f3f5))
+
+(symbol (lib_id "Jumper:Jumper_2_Open") (at 341.6300 66.0400 0) (unit 1) (in_bom yes) (on_board yes) (uuid 61beb5db-5858-4a51-b08b-f0f6c74401b8)
+(property "Reference" "JP2" (at 341.6300 61.0000 0) (effects (font (size 1.27 1.27))))
+(property "Value" "10A power link" (at 341.6300 58.4600 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Amp:Power_Link_S1731" (at 341.6300 66.0400 0) (effects (font (size 1.27 1.27)) hide))
+(property "MPN" "S1731-46R" (at 341.6300 66.0400 0) (effects (font (size 1.27 1.27)) hide))
+(property "Supplier" "DigiKey 952-1581-1-ND" (at 341.6300 66.0400 0) (effects (font (size 1.27 1.27)) hide))
+(instances (project "amplifier" (path "/9ec40cbd-57c8-5682-9ea6-d447b5399b04/333fdbcd-3d29-5f62-bb51-303ba6a3c76b" (reference "JP2") (unit 1)))))
+(global_label "EFUSE_OUT" (shape passive) (at 312.4200 66.0400 0) (effects (font (size 1 1)) (justify left)) (uuid d4066c93-f73d-47ea-98ac-fdf16f44a1ab))
+(junction (at 377.1900 66.0400) (diameter 0) (color 0 0 0 0) (uuid a7445e1e-6842-4c79-9d6d-c1767228ff63))
+(wire (pts (xy 377.1900 66.0400) (xy 377.1900 62.2300)) (stroke (width 0) (type default)) (uuid 80cad815-2bf3-4f48-960a-904d80cb2701))
+(symbol (lib_id "power:PWR_FLAG") (at 377.1900 62.2300 0) (unit 1) (in_bom yes) (on_board yes) (uuid 87ad79f6-eacd-43fd-9756-6b59d062da68) (property "Reference" "#FLG081" (at 377.1900 57.1500 0) (effects (font (size 1.27 1.27)) hide)) (property "Value" "PWR_FLAG" (at 377.1900 58.4200 0) (effects (font (size 1.27 1.27)))) (instances (project "amplifier" (path "/9ec40cbd-57c8-5682-9ea6-d447b5399b04/333fdbcd-3d29-5f62-bb51-303ba6a3c76b" (reference "#FLG081") (unit 1)))))
+
 (global_label "PV24" (shape passive) (at 392.4300 66.0400 0) (effects (font (size 1 1)) (justify left)) (uuid 16ee4051-7a5a-5952-b739-f67d76baa7be))
 (junction (at 351.7900 66.0400) (diameter 0) (color 0 0 0 0) (uuid 04250e9e-1126-589c-aa1c-9d71f81f0bd7))
 (wire (pts (xy 351.7900 66.0400) (xy 351.7900 74.9300)) (stroke (width 0) (type default)) (uuid 97e50862-1d2e-5c15-8e47-7dc3c09759ec))
@@ -675,5 +856,5 @@
 (wire (pts (xy 386.0800 201.9300) (xy 386.0800 223.5200)) (stroke (width 0) (type default)) (uuid 32905b39-2de1-5d6e-97e8-75af59b877c7))
 (wire (pts (xy 364.4900 223.5200) (xy 386.0800 223.5200)) (stroke (width 0) (type default)) (uuid aab2feee-0331-5098-a984-32752328c0b6))
 (global_label "PGND" (shape passive) (at 364.4900 223.5200 180) (effects (font (size 1 1)) (justify right)) (uuid 1feccd63-fc85-5a75-a071-07f0a8e6aa5a))
-(text "J6 harness: both conductors pass together through Fair-Rite 0431167281 at the inlet.\nOVP 220k/10k: trip 26.996/27.600/28.206 V min/nom/max; release 25.022/25.806/26.501 V. MODE=PGND auto-retry.\nR622 3k01 0.1%: ILIM min est 5.556 A; 123.05 W input = 5.13 A at 24 V (+0.43 A), 5.59 A at 22 V (-0.04 A). 5x20 W target at board >=23.5 V; 22 V sine may limit.\nPGOOD: 110k/10k senses PV24; rise 14.4 V nominal, fall 13.476 V nominal. Pull PGOOD to 3V3.\nA5V = 1.21 V x (1 + 3.16k / 1k) = 5.03 V nominal. LDO heat ~0.31 W at 210 mA." (at 20.3200 279.4000 0) (effects (font (size 1.15 1.15)) (justify left bottom)) (uuid fe1a2c5c-6591-5508-a53a-f27130df9b6b))
+(text "J6 harness: both conductors pass together through Fair-Rite 0431167281 at the inlet.\nOVP 220k/10k: trip 26.996/27.600/28.206 V min/nom/max; release 25.022/25.806/26.501 V. MODE=PGND auto-retry.\nR622 3k01 0.1%: ILIM min est 5.556 A; 123.05 W input = 5.13 A at 24 V (+0.43 A), 5.59 A at 22 V (-0.04 A). 5x20 W target at board >=23.5 V; 22 V sine may limit.\nPGOOD: 110k/10k senses EFUSE_OUT; rise 14.4 V nominal, fall 13.476 V nominal. Pull PGOOD to 3V3.\nA5V = 1.21 V x (1 + 3.16k / 1k) = 5.03 V nominal. LDO heat ~0.31 W at 210 mA." (at 20.3200 279.4000 0) (effects (font (size 1.15 1.15)) (justify left bottom)) (uuid fe1a2c5c-6591-5508-a53a-f27130df9b6b))
 )

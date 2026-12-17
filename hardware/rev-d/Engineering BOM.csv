@@ -57,9 +57,11 @@ H9 H10,2,M3 chassis,Amp:Chassis_M3,PCB feature,,,,PCB feature
 R114 R214 R314,3,10R,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710RL,DigiKey RC0603FR-0710RL,,https://www.digikey.com/en/products/detail/yageo/RC0603FR-0710RL/726880,Standard 0603 1% resistor; reconfirm stock
 C123 C223 C323,3,1u 50V,Capacitor_SMD:C_0805_2012Metric,CL21B105KBFNNNE,C28323,3612638,https://jlcpcb.com/partdetail/C28323,JLCPCB inventory snapshot
 C22 C23 C41 C24 C25 C42 C26 C27 C43 C28 C29 C44 C30 C31 C45,15,1n 100V C0G,Capacitor_SMD:C_0603_1608Metric,CC0603JRNPO0BN102,C113793,74021,https://jlcpcb.com/partdetail/C113793,JLCPCB inventory snapshot
-C450 C451 C452 C453 C454 C455 C456 C457 C458 C459 C460 C461 C621,13,100n,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RAC7411,C599650,7648,https://jlcpcb.com/partdetail/C599650,JLCPCB inventory snapshot
+C454 C455 C456 C457 C458 C459 C460 C461 C621,9,100n,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RAC7411,C599650,7648,https://jlcpcb.com/partdetail/C599650,JLCPCB inventory snapshot
+C450 C451 C452 C453,4,100n DNP,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RAC7411,C599650,,https://jlcpcb.com/partdetail/C599650,DNP after KSTR impedance audit; pads retained for bench experiments
 U5,1,FCR684205R,Amp:ORJ5_FCR684205R,FCR684205R,DigiKey product 15283094,1093,https://www.digikey.co.uk/en/products/detail/cliff-electronic-components-ltd/FCR684205R/15283094,Indexed distributor stock; reconfirm
 JP1,1,Board power shunt,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,DigiKey product 4846823,432769,https://www.digikey.jp/en/products/detail/w%C3%BCrth-elektronik/61300211121/4846823,Indexed distributor stock; reconfirm
+JP2,1,10A power link,Amp:Power_Link_S1731,S1731-46R,DigiKey 952-1581-1-ND,,https://static.dajiqun.com/product-medias/shunts-jumpers/harwin/S1731-46R/2281830-20852245.pdf#page=1,Solder-down SMT link; leave unfitted for one-time eFuse/dummy-load check then solder; Harwin DRG-02198 p1 10 A at 30 C rise and 20 milliohm max; bench-check fitted temperature
 J10,1,Debug TX3,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,DigiKey product 4846823,432769,https://www.digikey.jp/en/products/detail/w%C3%BCrth-elektronik/61300211121/4846823,Indexed distributor stock; reconfirm
 C504 C505 C506,3,10n,Capacitor_SMD:C_0603_1608Metric,0603B103K160CT,C163173,12768,https://jlcpcb.com/partdetail/C163173,JLCPCB inventory snapshot
 F2,1,250mA PTC,Fuse:Fuse_1206_3216Metric,1206L025/24WR,DigiKey 1206L025/24WR,,https://www.digikey.com/en/products/detail/littelfuse-inc/1206L025-24WR/5047315,Lower-resistance 250mA hold PTC for panel rail; reconfirm stock
@@ -90,6 +92,8 @@ R628,1,110k 0.1%,Resistor_SMD:R_0603_1608Metric,RT0603BRD07110KL,,,https://www.d
 R629,1,10k 0.1%,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,DigiKey listing,,https://www.digikey.com/en/products/detail/yageo/RT0603BRD0710KL/1072198,PGTH lower; reconfirm stock
 R630,1,100k,Resistor_SMD:R_0603_1608Metric,AT0603FRE07100KL,C856607,,https://jlcpcb.com/partdetail/C856607,PGOOD pull-up; reconfirm stock
 R402 R404,2,12k4,Resistor_SMD:R_0603_1608Metric,0603WAF1242T5E,,,https://jlcpcb.com/partdetail/C22865,RCA ADC shunts; reconfirm stock
+C124 C224 C324,3,10n 50V X7R DNP,Capacitor_SMD:C_0603_1608Metric,GRM188R71H103KA01D,C77053,,https://jlcpcb.com/partdetail/C77053,"Optional PV24 damper, fit only after D18 bench trigger; confirm bias and stock"
+R116 R216 R316,3,1R DNP,Resistor_SMD:R_0603_1608Metric,RC0603FR-071RL,C112305,,https://jlcpcb.com/partdetail/C112305,"Optional PV24 damper, fit with matching capacitor only after D18 bench trigger; confirm stock"
 OFF-BOARD SECTION,,,,,,,,Assembly/procurement items; not PCB placement
 OB1,1,Hammond enclosure 165x220x52 mm,OFF-BOARD,1455T2201,DigiKey HM905-ND,,https://www.digikey.com/en/products/detail/hammond-manufacturing/1455T2201/1090717,End panels and bezels included; reconfirm stock
 OB2-OB6,5,Speaker mating plug 2 pole 5.08 mm,OFF-BOARD,1757019,Phoenix product,,https://www.phoenixcontact.com/en-us/products/pcb-plug-mstb-25-2-st-508-1757019,Pairs with J1-J5 1757242; reconfirm stock
